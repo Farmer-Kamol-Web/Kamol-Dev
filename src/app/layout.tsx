@@ -40,6 +40,12 @@ export const metadata: Metadata = {
     title: `${site.name.bn} | ${site.title.bn}`,
     description: "ডাক্তারের যোগ্যতা, চেম্বারের সময়, ঠিকানা এবং সিরিয়ালের তথ্য জানুন।",
     siteName: site.name.en,
+    images: [{ url: site.photo, alt: site.name.en }],
+  },
+  twitter: {
+    card: "summary",
+    title: `${site.name.bn} | ${site.title.bn}`,
+    images: [site.photo],
   },
 };
 
@@ -47,6 +53,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import JsonLd from "@/components/JsonLd";
 
 export default function RootLayout({
   children,
@@ -61,6 +68,7 @@ export default function RootLayout({
           <main className="min-h-[70vh]">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <JsonLd />
         </LanguageProvider>
       </body>
     </html>

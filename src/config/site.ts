@@ -1,6 +1,16 @@
 // ডাক্তারের সব তথ্য এই একটি ফাইলেই থাকবে।
 // নতুন ডাক্তারের সাইট বানাতে শুধু এই ফাইলের মান আর ছবি বদলান।
 
+if (
+  typeof window === "undefined" &&
+  process.env.NODE_ENV === "production" &&
+  !process.env.NEXT_PUBLIC_SITE_URL
+) {
+  console.warn(
+    "⚠ NEXT_PUBLIC_SITE_URL সেট করা নেই — sitemap ও SEO-তে https://your-domain.com যাবে।",
+  );
+}
+
 export const site = {
   name: { bn: "ডাঃ মোঃ আবু কালাম", en: "Dr. Md. Abu Kalam" },
   title: { bn: "হৃদরোগ ও মেডিসিন বিশেষজ্ঞ", en: "Cardiologist & Medicine Specialist" },
@@ -134,6 +144,16 @@ export const site = {
       descEn: "Detailed advice on which tests are needed and when to do them.",
     },
   ],
+
+  // Google সার্চের জন্য (structured data)। সময় ২৪ ঘণ্টার ফরম্যাটে, দিনের নাম ইংরেজিতে।
+  seo: {
+    specialty: "Cardiovascular",
+    streetAddress: "Hospital Road",
+    addressLocality: "Sherpur",
+    addressRegion: "Bogura",
+    addressCountry: "BD",
+    openingHours: [{ day: "Wednesday", opens: "15:00", closes: "20:00" }],
+  },
 
   heroImage: "/images/hero-bg.png",
   photo: "/images/doctor-abu-kalam.jpeg",
