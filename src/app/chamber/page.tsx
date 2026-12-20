@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/config/site";
+import { site, whatsappLink } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ChamberPage() {
@@ -82,6 +82,16 @@ export default function ChamberPage() {
                   <p className="font-semibold text-gray-900">
                     {t(site.address.bn, site.address.en)}
                   </p>
+{site.mapUrl && (
+  <a
+    href={site.mapUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-teal-700 hover:underline"
+  >
+    {t("📍 ম্যাপে দেখুন", "📍 View on Google Maps")}
+  </a>
+)}
                 </div>
               </div>
 
@@ -188,7 +198,7 @@ export default function ChamberPage() {
 
               {/* WhatsApp Button */}
               <a
-                href={`https://wa.me/${site.whatsapp}`}
+                href={whatsappLink(t(site.whatsappMessage.bn, site.whatsappMessage.en))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-xl transition"

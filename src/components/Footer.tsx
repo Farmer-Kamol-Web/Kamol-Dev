@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/config/site";
+import { site, whatsappLink } from "@/config/site";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
@@ -89,7 +89,7 @@ export default function Footer() {
               <li>{t(site.hoursShort.bn, site.hoursShort.en)}</li>
               <li>
                 <a
-                  href={`https://wa.me/${site.whatsapp}`}
+                  href={whatsappLink(t(site.whatsappMessage.bn, site.whatsappMessage.en))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-medium transition hover:text-white hover:underline"

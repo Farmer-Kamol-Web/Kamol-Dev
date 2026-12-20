@@ -155,7 +155,28 @@ export const site = {
     openingHours: [{ day: "Wednesday", opens: "15:00", closes: "20:00" }],
   },
 
+  // নোটিশ ব্যানার: enabled: true করলে সব পেজের ওপরে দেখাবে। বন্ধ করতে false করুন।
+  notice: {
+    enabled: false,
+    bn: "এই বুধবার চেম্বার বন্ধ থাকবে।",
+    en: "The chamber will be closed this Wednesday.",
+  },
+
+  // গুগল ম্যাপের লিংক। Google Maps-এ চেম্বার খুঁজে Share দিয়ে পাওয়া লিংক বসালে সবচেয়ে ভালো। ফাঁকা রাখলে বাটন দেখাবে না।
+  mapUrl:
+    "https://www.google.com/maps/search/?api=1&query=Shah%20Sultan%20Hospital%20%26%20Diagnostic%20Center%2C%20Hospital%20Road%2C%20Sherpur%2C%20Bogura",
+
+  // WhatsApp বাটনে চাপলে এই বার্তাটা আগে থেকে লেখা অবস্থায় খুলবে
+  whatsappMessage: {
+    bn: "হ্যালো, আমি সিরিয়াল নিতে চাই।",
+    en: "Hello, I would like to book an appointment.",
+  },
+
   heroImage: "/images/hero-bg.png",
   photo: "/images/doctor-abu-kalam.jpeg",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com").replace(/\/$/, ""),
 };
+
+// WhatsApp লিংক বানানোর সাহায্যকারী (আগে থেকে লেখা বার্তাসহ)
+export const whatsappLink = (text: string) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

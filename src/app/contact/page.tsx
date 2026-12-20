@@ -1,6 +1,6 @@
 "use client";
 
-import { site } from "@/config/site";
+import { site, whatsappLink } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactPage() {
@@ -101,7 +101,7 @@ export default function ContactPage() {
               {t("মেসেজ পাঠিয়ে সিরিয়াল নিন", "Send a message to take serial")}
             </p>
             <a
-              href={`https://wa.me/${site.whatsapp}`}
+              href={whatsappLink(t(site.whatsappMessage.bn, site.whatsappMessage.en))}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-xl transition"
@@ -139,6 +139,16 @@ export default function ContactPage() {
             <p className="text-gray-600">
               {t(site.address.bn, site.address.en)}
             </p>
+{site.mapUrl && (
+  <a
+    href={site.mapUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-teal-700 hover:underline"
+  >
+    {t("📍 ম্যাপে দেখুন", "📍 View on Google Maps")}
+  </a>
+)}
             <p className="text-teal-700 font-semibold mt-3">
               {t(site.hoursLong.bn, site.hoursLong.en)}
             </p>
