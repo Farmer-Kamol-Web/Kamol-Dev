@@ -64,7 +64,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn">
-      <body className={`${inter.variable} ${notoBengali.variable} antialiased`}>
+      <body className={`${inter.variable} ${notoBengali.variable} antialiased pb-16 md:pb-0`}>
         <LanguageProvider>
           <NoticeBanner />
           <Navbar />
