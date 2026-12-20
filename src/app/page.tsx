@@ -13,14 +13,18 @@ export default function Home() {
       {/* Hero Section */}
       <section
         className="relative overflow-hidden bg-teal-900 text-white py-16 md:py-24"
-        style={{
-          backgroundImage: "url('/images/hero-bg.png')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
       >
-        <div
+        <Image
+          src={site.heroImage}
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          quality={60}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+<div
           aria-hidden="true"
           className="absolute inset-0 z-0 bg-gradient-to-r from-teal-950/90 via-teal-900/75 to-teal-800/50"
         />

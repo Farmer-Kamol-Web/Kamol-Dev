@@ -135,6 +135,7 @@ export const site = {
     },
   ],
 
+  heroImage: "/images/hero-bg.png",
   photo: "/images/doctor-abu-kalam.jpeg",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com").replace(/\/$/, ""),
 };
