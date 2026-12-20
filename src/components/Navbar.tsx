@@ -73,15 +73,43 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
-            aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
-            className="md:hidden rounded-xl p-2 text-gray-700 transition hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-          >
+          {/* Mobile Language Toggle + Menu Button */}
+          <div className="flex items-center gap-1 md:hidden">
+            {/* BN | EN */}
+            <div className="flex items-center rounded-full bg-gray-100 p-0.5">
+              <button
+                type="button"
+                onClick={() => setLanguage("bn")}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                  language === "bn"
+                    ? "bg-teal-700 text-white"
+                    : "text-gray-600"
+                }`}
+              >
+                BN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage("en")}
+                className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                  language === "en"
+                    ? "bg-teal-700 text-white"
+                    : "text-gray-600"
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
+            {/* Menu Button */}
+            <button
+              type="button"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
+              className="rounded-xl p-2 text-gray-700 transition hover:bg-teal-50 hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+            >
             <svg
               className="h-6 w-6"
               fill="none"
@@ -105,7 +133,8 @@ export default function Navbar() {
                 />
               )}
             </svg>
-          </button>
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
