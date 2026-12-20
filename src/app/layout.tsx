@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
+import MobileBottomBar from "@/components/MobileBottomBar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -70,6 +71,7 @@ export default function RootLayout({
           <main className="min-h-[70vh]">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <MobileBottomBar />
           <JsonLd />
         </LanguageProvider>
       </body>
