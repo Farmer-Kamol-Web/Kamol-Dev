@@ -59,12 +59,14 @@ export default function ContactPage() {
               >
                 {site.phones[0].display}
               </a>
-              <a
+              {site.phones[1] && (
+<a
                 href={`tel:${site.phones[1].number}`}
                 className="block text-teal-700 font-bold text-lg hover:underline"
               >
                 {site.phones[1].display}
               </a>
+)}
             </div>
           </div>
 
@@ -132,10 +134,7 @@ export default function ContactPage() {
               {t("চেম্বারের ঠিকানা", "Chamber Address")}
             </h3>
             <p className="text-gray-700 font-medium mb-1">
-              {t(
-                "শাহ্ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার",
-                "Shah Sultan Hospital & Diagnostic Center",
-              )}
+              {t(site.hospital.bn, site.hospital.en)}
             </p>
             <p className="text-gray-600">
               {t(site.address.bn, site.address.en)}

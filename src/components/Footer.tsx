@@ -75,7 +75,8 @@ export default function Footer() {
                   {site.phones[0].display}
                 </a>
               </li>
-              <li>
+              {site.phones[1] && (
+<li>
                 <a
                   href={`tel:${site.phones[1].number}`}
                   className="transition hover:text-white hover:underline"
@@ -83,6 +84,7 @@ export default function Footer() {
                   {site.phones[1].display}
                 </a>
               </li>
+)}
               <li>{t(site.location.bn, site.location.en)}</li>
               <li>{t(site.hoursShort.bn, site.hoursShort.en)}</li>
               <li>

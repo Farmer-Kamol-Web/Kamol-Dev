@@ -50,10 +50,7 @@ export default function ChamberPage() {
                     {t("হাসপাতাল", "Hospital")}
                   </p>
                   <p className="font-semibold text-gray-900">
-                    {t(
-                      "শাহ্ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার",
-                      "Shah Sultan Hospital & Diagnostic Center",
-                    )}
+                    {t(site.hospital.bn, site.hospital.en)}
                   </p>
                 </div>
               </div>
@@ -171,7 +168,8 @@ export default function ChamberPage() {
                   </div>
                 </a>
 
-                <a
+                {site.phones[1] && (
+<a
                   href={`tel:${site.phones[1].number}`}
                   className="flex items-center gap-3 bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-300 rounded-xl px-5 py-4 transition"
                 >
@@ -185,6 +183,7 @@ export default function ChamberPage() {
                     </p>
                   </div>
                 </a>
+)}
               </div>
 
               {/* WhatsApp Button */}

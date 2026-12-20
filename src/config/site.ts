@@ -71,6 +71,70 @@ export const site = {
     en: "Dr. Md. Abu Kalam is an experienced Cardiologist and Medicine Specialist. He completed his MBBS from Rangpur Medical College and is currently pursuing FCPS (Cardiology) Final Part. He is serving as Medical Officer at Dhunat Upazila Health Complex. He sees patients every Wednesday at Shah Sultan Hospital in Sherpur, Bogura.",
   },
 
+  hospital: {
+    bn: "শাহ্ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার",
+    en: "Shah Sultan Hospital & Diagnostic Center",
+  },
+
+  servicesIntro: {
+    bn: "হৃদরোগ ও মেডিসিন বিষয়ক সম্পূর্ণ পরামর্শ ও চিকিৎসা সেবা",
+    en: "Complete consultation and treatment services for heart disease and medicine",
+  },
+
+  // সার্ভিস পেজের তালিকা (icon একটি ইমোজি)
+  services: [
+    {
+      icon: "❤️",
+      titleBn: "হৃদরোগ পরীক্ষা ও চিকিৎসা",
+      titleEn: "Heart Disease Checkup & Treatment",
+      descBn:
+        "বুক ব্যথা, ধড়ফড়ানি, উচ্চ রক্তচাপসহ হৃদরোগ সংক্রান্ত সকল সমস্যার পরামর্শ ও চিকিৎসা।",
+      descEn:
+        "Consultation and treatment for chest pain, palpitation, high blood pressure and all heart related problems.",
+    },
+    {
+      icon: "🩺",
+      titleBn: "মেডিসিন কনসালটেশন",
+      titleEn: "Medicine Consultation",
+      descBn:
+        "সাধারণ ও জটিল মেডিসিন সংক্রান্ত রোগের পরামর্শ ও চিকিৎসা পরিকল্পনা।",
+      descEn:
+        "Advice and treatment planning for general and complex medical conditions.",
+    },
+    {
+      icon: "📡",
+      titleBn: "আল্ট্রাসাউন্ড (CMU)",
+      titleEn: "Ultrasound (CMU)",
+      descBn: "প্রয়োজন অনুযায়ী আল্ট্রাসাউন্ড পরীক্ষার পরামর্শ ও মূল্যায়ন।",
+      descEn: "Advice and evaluation of ultrasound examinations as required.",
+    },
+    {
+      icon: "💊",
+      titleBn: "প্রেসক্রিপশন ও ফলোআপ",
+      titleEn: "Prescription & Follow-up",
+      descBn:
+        "সঠিক ওষুধ নির্ধারণ এবং নিয়মিত ফলোআপের মাধ্যমে চিকিৎসা নিশ্চিতকরণ।",
+      descEn:
+        "Accurate prescription and regular follow-up to ensure proper treatment.",
+    },
+    {
+      icon: "🏥",
+      titleBn: "রোগ নির্ণয় ও পরামর্শ",
+      titleEn: "Diagnosis & Counseling",
+      descBn:
+        "রোগীর লক্ষণ অনুযায়ী সঠিক রোগ নির্ণয় এবং জীবনযাত্রা বিষয়ক পরামর্শ।",
+      descEn: "Accurate diagnosis based on symptoms and lifestyle counseling.",
+    },
+    {
+      icon: "📋",
+      titleBn: "স্বাস্থ্য পরীক্ষা পরামর্শ",
+      titleEn: "Health Checkup Advice",
+      descBn:
+        "কোন পরীক্ষা করাতে হবে এবং কখন করাতে হবে সে বিষয়ে বিস্তারিত পরামর্শ।",
+      descEn: "Detailed advice on which tests are needed and when to do them.",
+    },
+  ],
+
   photo: "/images/doctor-abu-kalam.jpeg",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com").replace(/\/$/, ""),
 };

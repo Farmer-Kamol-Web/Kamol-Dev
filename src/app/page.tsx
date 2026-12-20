@@ -225,12 +225,14 @@ export default function Home() {
                 >
                   {site.phones[0].display}
                 </a>
-                <a
+                {site.phones[1] && (
+<a
                   href={`tel:${site.phones[1].number}`}
                   className="block font-semibold text-rose-800 transition hover:text-rose-950 hover:underline"
                 >
                   {site.phones[1].display}
                 </a>
+)}
               </div>
             </div>
           </div>
