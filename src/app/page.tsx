@@ -30,19 +30,13 @@ export default function Home() {
             {/* Left Content */}
             <div className="flex-1 text-center md:text-left">
               <p className="text-teal-200 font-medium mb-2">
-                {t(
-                  "হৃদরোগ ও মেডিসিন বিশেষজ্ঞ",
-                  "Cardiologist & Medicine Specialist",
-                )}
+                {t(site.title.bn, site.title.en)}
               </p>
               <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
                 {t(site.name.bn, site.name.en)}
               </h1>
               <p className="text-teal-100 text-lg mb-6 max-w-xl">
-                {t(
-                  "এমবিবিএস (আরএমসি), বিসিএস (স্বাস্থ্য), এফসিপিএস (কার্ডিওলজি) ফাইনাল পার্ট",
-                  "MBBS (RMC), BCS (Health), FCPS (Cardiology) Final Part",
-                )}
+                {t(site.degreesSummary.bn, site.degreesSummary.en)}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
@@ -250,13 +244,7 @@ export default function Home() {
             {t("যোগ্যতা ও অভিজ্ঞতা", "Qualifications & Experience")}
           </h2>
           <div className="flex flex-wrap justify-center gap-3">
-            {[
-              "MBBS (RMC)",
-              "BCS (Health)",
-              "FCPS (Cardiology) Final Part",
-              "PGT (Medicine)",
-              "CMU (Ultra)",
-            ].map((item) => (
+            {site.badges.map((item) => (
               <span
                 key={item}
                 className="bg-white border border-teal-200 text-teal-800 px-4 py-2 rounded-full text-sm font-medium shadow-sm"

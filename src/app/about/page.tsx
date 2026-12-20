@@ -94,19 +94,7 @@ export default function AboutPage() {
                 {t("শিক্ষাগত যোগ্যতা", "Educational Qualifications")}
               </h3>
               <ul className="space-y-3">
-                {[
-                  {
-                    bn: "এমবিবিএস (রংপুর মেডিকেল কলেজ)",
-                    en: "MBBS (Rangpur Medical College)",
-                  },
-                  { bn: "বিসিএস (স্বাস্থ্য)", en: "BCS (Health)" },
-                  {
-                    bn: "এফসিপিএস (কার্ডিওলজি) — ফাইনাল পার্ট",
-                    en: "FCPS (Cardiology) — Final Part",
-                  },
-                  { bn: "পিজিটি (মেডিসিন)", en: "PGT (Medicine)" },
-                  { bn: "সিএমইউ (আল্ট্রাসাউন্ড)", en: "CMU (Ultrasound)" },
-                ].map((item, i) => (
+                {site.degrees.map((item, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="w-2 h-2 bg-teal-500 rounded-full mt-2 flex-shrink-0"></span>
                     <span className="text-gray-700">{t(item.bn, item.en)}</span>
@@ -139,10 +127,7 @@ export default function AboutPage() {
                 {t("সংক্ষিপ্ত পরিচিতি", "Brief Introduction")}
               </h3>
               <p className="text-gray-700 leading-relaxed">
-                {t(
-                  "ডাঃ মোঃ আবু কালাম একজন অভিজ্ঞ হৃদরোগ ও মেডিসিন বিশেষজ্ঞ। তিনি রাংপুর মেডিকেল কলেজ থেকে এমবিবিএস সম্পন্ন করেছেন এবং বর্তমানে এফসিপিএস (কার্ডিওলজি) ফাইনাল পার্টে অধ্যয়নরত। তিনি ধুনট উপজেলা হেলথ কমপ্লেক্সে মেডিকেল অফিসার হিসেবে কর্মরত আছেন। প্রতি বুধবার শেরপুর, বগুড়ায় শাহ্ সুলতান হসপিটালে রোগী দেখেন।",
-                  "Dr. Md. Abu Kalam is an experienced Cardiologist and Medicine Specialist. He completed his MBBS from Rangpur Medical College and is currently pursuing FCPS (Cardiology) Final Part. He is serving as Medical Officer at Dhunat Upazila Health Complex. He sees patients every Wednesday at Shah Sultan Hospital in Sherpur, Bogura.",
-                )}
+                {t(site.bio.bn, site.bio.en)}
               </p>
             </div>
           </div>
