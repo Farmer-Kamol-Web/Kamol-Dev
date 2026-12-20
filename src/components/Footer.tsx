@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/config/site";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
@@ -19,13 +20,10 @@ export default function Footer() {
           {/* About */}
           <div>
             <h3 className="text-lg font-bold mb-3">
-              {t("ডাঃ মোঃ আবু কালাম", "Dr. Md. Abu Kalam")}
+              {t(site.name.bn, site.name.en)}
             </h3>
             <p className="text-teal-200 text-sm leading-relaxed">
-              {t(
-                "হৃদরোগ ও মেডিসিন বিশেষজ্ঞ। প্রতি বুধবার শেরপুর, বগুড়ায় রোগী দেখেন।",
-                "Cardiologist & Medicine Specialist. Sees patients every Wednesday in Sherpur, Bogura.",
-              )}
+              {t(site.footerAbout.bn, site.footerAbout.en)}
             </p>
           </div>
 
@@ -71,25 +69,25 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-teal-200">
               <li>
                 <a
-                  href="tel:01709068314"
+                  href={`tel:${site.phones[0].number}`}
                   className="transition hover:text-white hover:underline"
                 >
-                  01709-068314
+                  {site.phones[0].display}
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:01709068315"
+                  href={`tel:${site.phones[1].number}`}
                   className="transition hover:text-white hover:underline"
                 >
-                  01709-068315
+                  {site.phones[1].display}
                 </a>
               </li>
-              <li>{t("শেরপুর, বগুড়া", "Sherpur, Bogura")}</li>
-              <li>{t("বুধবার ৩টা–৮টা", "Wednesday, 3 PM–8 PM")}</li>
+              <li>{t(site.location.bn, site.location.en)}</li>
+              <li>{t(site.hoursShort.bn, site.hoursShort.en)}</li>
               <li>
                 <a
-                  href="https://wa.me/8801709068314"
+                  href={`https://wa.me/${site.whatsapp}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 font-medium transition hover:text-white hover:underline"
@@ -124,7 +122,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="border-t border-teal-700 mt-8 pt-6 text-center text-sm text-teal-300">
           <p>
-            © {currentYear ?? ""} {t("ডাঃ মোঃ আবু কালাম", "Dr. Md. Abu Kalam")}.{" "}
+            © {currentYear ?? ""} {t(site.name.bn, site.name.en)}.{" "}
             {t("সর্বস্বত্ব সংরক্ষিত।", "All rights reserved.")}
           </p>
         </div>

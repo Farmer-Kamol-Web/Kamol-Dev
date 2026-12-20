@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/config/site";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
@@ -35,7 +36,7 @@ export default function Home() {
                 )}
               </p>
               <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
-                {t("ডাঃ মোঃ আবু কালাম", "Dr. Md. Abu Kalam")}
+                {t(site.name.bn, site.name.en)}
               </h1>
               <p className="text-teal-100 text-lg mb-6 max-w-xl">
                 {t(
@@ -46,7 +47,7 @@ export default function Home() {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <a
-                  href="tel:01709068314"
+                  href={`tel:${site.phones[0].number}`}
                   className="bg-white text-teal-800 font-semibold px-6 py-3 rounded-lg hover:bg-teal-50 transition text-center"
                 >
                   {t("সিরিয়াল নিন", "Book Serial")}
@@ -64,8 +65,8 @@ export default function Home() {
             <div className="flex-shrink-0">
               <div className="relative w-48 h-48 md:w-68 md:h-68 overflow-hidden rounded-full border-4 border-white/70 shadow-xl">
                 <Image
-                  src="/images/doctor-abu-kalam.jpeg"
-                  alt="ডাঃ মোঃ আবু কালাম — হৃদরোগ ও মেডিসিন বিশেষজ্ঞ"
+                  src={site.photo}
+                  alt={`${site.name.bn} — ${site.title.bn}`}
                   fill
                   priority
                   sizes="(max-width: 768px) 192px, 256px"
@@ -160,7 +161,7 @@ export default function Home() {
                 {t("চেম্বারের সময়", "Chamber Time")}
               </h3>
               <p className="mb-1 text-gray-600">
-                {t("প্রতি বুধবার", "Every Wednesday")}
+                {t(site.day.bn, site.day.en)}
               </p>
               <p className="font-semibold text-teal-800">
                 {t("বিকাল ৩টা – রাত ৮টা", "3:00 PM – 8:00 PM")}
@@ -192,10 +193,7 @@ export default function Home() {
                 {t("চেম্বারের ঠিকানা", "Chamber Address")}
               </h3>
               <p className="leading-relaxed text-gray-700">
-                {t(
-                  "শাহ্ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার, হাসপাতাল রোড, শেরপুর, বগুড়া",
-                  "Shah Sultan Hospital & Diagnostic Center, Hospital Road, Sherpur, Bogura",
-                )}
+                {t(site.chamberFullAddress.bn, site.chamberFullAddress.en)}
               </p>
             </div>
 
@@ -228,16 +226,16 @@ export default function Home() {
 
               <div className="space-y-2">
                 <a
-                  href="tel:01709068314"
+                  href={`tel:${site.phones[0].number}`}
                   className="block font-semibold text-rose-800 transition hover:text-rose-950 hover:underline"
                 >
-                  01709-068314
+                  {site.phones[0].display}
                 </a>
                 <a
-                  href="tel:01709068315"
+                  href={`tel:${site.phones[1].number}`}
                   className="block font-semibold text-rose-800 transition hover:text-rose-950 hover:underline"
                 >
-                  01709-068315
+                  {site.phones[1].display}
                 </a>
               </div>
             </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/config/site";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useState } from "react";
@@ -27,7 +28,7 @@ export default function Navbar() {
             </div>
             <div className="hidden sm:block">
               <p className="font-bold text-teal-800 text-sm leading-tight">
-                {t("ডাঃ মোঃ আবু কালাম", "Dr. Md. Abu Kalam")}
+                {t(site.name.bn, site.name.en)}
               </p>
               <p className="text-xs text-gray-500">
                 {t("হৃদরোগ বিশেষজ্ঞ", "Cardiologist")}

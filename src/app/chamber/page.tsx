@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ChamberPage() {
@@ -82,10 +83,7 @@ export default function ChamberPage() {
                     {t("ঠিকানা", "Address")}
                   </p>
                   <p className="font-semibold text-gray-900">
-                    {t(
-                      "হাসপাতাল রোড, শেরপুর, বগুড়া",
-                      "Hospital Road, Sherpur, Bogura",
-                    )}
+                    {t(site.address.bn, site.address.en)}
                   </p>
                 </div>
               </div>
@@ -115,7 +113,7 @@ export default function ChamberPage() {
                     {t("সময়সূচি", "Schedule")}
                   </p>
                   <p className="font-semibold text-gray-900">
-                    {t("প্রতি বুধবার", "Every Wednesday")}
+                    {t(site.day.bn, site.day.en)}
                   </p>
                   <p className="text-teal-700 font-bold text-lg">
                     {t("বিকাল ৩টা – রাত ৮টা", "3:00 PM – 8:00 PM")}
@@ -143,7 +141,7 @@ export default function ChamberPage() {
               {/* Phone Numbers */}
               <div className="space-y-3">
                 <a
-                  href="tel:01709068314"
+                  href={`tel:${site.phones[0].number}`}
                   className="flex items-center gap-3 bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-300 rounded-xl px-5 py-4 transition"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-100 text-teal-700">
@@ -168,13 +166,13 @@ export default function ChamberPage() {
                       {t("সিরিয়াল নাম্বার ১", "Serial Number 1")}
                     </p>
                     <p className="font-bold text-lg text-gray-900">
-                      01709-068314
+                      {site.phones[0].display}
                     </p>
                   </div>
                 </a>
 
                 <a
-                  href="tel:01709068315"
+                  href={`tel:${site.phones[1].number}`}
                   className="flex items-center gap-3 bg-gray-50 hover:bg-teal-50 border border-gray-200 hover:border-teal-300 rounded-xl px-5 py-4 transition"
                 >
                   <span className="text-2xl">📞</span>
@@ -183,7 +181,7 @@ export default function ChamberPage() {
                       {t("সিরিয়াল নাম্বার ২", "Serial Number 2")}
                     </p>
                     <p className="font-bold text-lg text-gray-900">
-                      01709-068315
+                      {site.phones[1].display}
                     </p>
                   </div>
                 </a>
@@ -191,7 +189,7 @@ export default function ChamberPage() {
 
               {/* WhatsApp Button */}
               <a
-                href="https://wa.me/8801709068314"
+                href={`https://wa.me/${site.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-xl transition"
@@ -225,10 +223,7 @@ export default function ChamberPage() {
         {/* Note */}
         <div className="mt-10 bg-amber-50 border border-amber-200 rounded-xl p-5 text-center">
           <p className="text-amber-800 text-sm">
-            {t(
-              "নোট: সিরিয়ালের জন্য আগে থেকে যোগাযোগ করা বাঞ্ছনীয়। চেম্বার শুধুমাত্র বুধবার খোলা থাকে।",
-              "Note: It is advisable to contact in advance for serial. Chamber is open only on Wednesdays.",
-            )}
+            {t(site.chamberNote.bn, site.chamberNote.en)}
           </p>
         </div>
       </div>

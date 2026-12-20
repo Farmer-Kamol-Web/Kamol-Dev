@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/config/site";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -23,8 +24,8 @@ export default function AboutPage() {
             <div className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
               <div className="relative h-64 overflow-hidden bg-gradient-to-br from-teal-700 to-teal-500">
                 <Image
-                  src="/images/doctor-abu-kalam.jpeg"
-                  alt="ডাঃ মোঃ আবু কালাম — হৃদরোগ ও মেডিসিন বিশেষজ্ঞ"
+                  src={site.photo}
+                  alt={`${site.name.bn} — ${site.title.bn}`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover object-top"
@@ -32,7 +33,7 @@ export default function AboutPage() {
               </div>
               <div className="p-6 text-center">
                 <h2 className="text-xl font-bold text-gray-900 mb-1">
-                  {t("ডাঃ মোঃ আবু কালাম", "Dr. Md. Abu Kalam")}
+                  {t(site.name.bn, site.name.en)}
                 </h2>
                 <p className="text-teal-700 font-medium text-sm mb-4">
                   {t(

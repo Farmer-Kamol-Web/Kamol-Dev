@@ -1,5 +1,6 @@
 "use client";
 
+import { site } from "@/config/site";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactPage() {
@@ -53,16 +54,16 @@ export default function ContactPage() {
             </p>
             <div className="space-y-2">
               <a
-                href="tel:01709068314"
+                href={`tel:${site.phones[0].number}`}
                 className="block text-teal-700 font-bold text-lg hover:underline"
               >
-                01709-068314
+                {site.phones[0].display}
               </a>
               <a
-                href="tel:01709068315"
+                href={`tel:${site.phones[1].number}`}
                 className="block text-teal-700 font-bold text-lg hover:underline"
               >
-                01709-068315
+                {site.phones[1].display}
               </a>
             </div>
           </div>
@@ -98,7 +99,7 @@ export default function ContactPage() {
               {t("মেসেজ পাঠিয়ে সিরিয়াল নিন", "Send a message to take serial")}
             </p>
             <a
-              href="https://wa.me/8801709068314"
+              href={`https://wa.me/${site.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-xl transition"
@@ -137,16 +138,10 @@ export default function ContactPage() {
               )}
             </p>
             <p className="text-gray-600">
-              {t(
-                "হাসপাতাল রোড, শেরপুর, বগুড়া",
-                "Hospital Road, Sherpur, Bogura",
-              )}
+              {t(site.address.bn, site.address.en)}
             </p>
             <p className="text-teal-700 font-semibold mt-3">
-              {t(
-                "প্রতি বুধবার • বিকাল ৩টা – রাত ৮টা",
-                "Every Wednesday • 3:00 PM – 8:00 PM",
-              )}
+              {t(site.hoursLong.bn, site.hoursLong.en)}
             </p>
           </div>
         </div>

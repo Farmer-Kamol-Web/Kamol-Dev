@@ -1,8 +1,7 @@
+import { site } from "@/config/site";
 import type { MetadataRoute } from "next";
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com"
-).replace(/\/$/, "");
+const siteUrl = site.siteUrl;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/about", "/services", "/chamber", "/contact"];

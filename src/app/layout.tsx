@@ -1,3 +1,4 @@
+import { site } from "@/config/site";
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
@@ -17,19 +18,18 @@ const notoBengali = Noto_Sans_Bengali({
 
 export const metadata: Metadata = {
   title: {
-    default: "ডাঃ মোঃ আবু কালাম | হৃদরোগ বিশেষজ্ঞ",
-    template: "%s | ডাঃ মোঃ আবু কালাম",
+    default: `${site.name.bn} | ${site.shortTitle.bn}`,
+    template: `%s | ${site.name.bn}`,
   },
-  description:
-    "ডাঃ মোঃ আবু কালাম — হৃদরোগ ও মেডিসিন বিশেষজ্ঞ। যোগ্যতা, চেম্বারের ঠিকানা, রোগী দেখার সময় এবং সিরিয়ালের জন্য যোগাযোগের তথ্য জানুন।",
+  description: `${site.name.bn} — ${site.title.bn}। যোগ্যতা, চেম্বারের ঠিকানা, রোগী দেখার সময় এবং সিরিয়ালের জন্য যোগাযোগের তথ্য জানুন।`,
   keywords: [
-    "ডাঃ মোঃ আবু কালাম",
-    "Dr. Md. Abu Kalam",
-    "হৃদরোগ বিশেষজ্ঞ",
-    "Cardiologist",
-    "Medicine Specialist",
-    "শেরপুর বগুড়া",
+    site.name.bn,
+    site.name.en,
+    site.shortTitle.bn,
+    site.title.en,
+    site.location.bn,
   ],
+  metadataBase: new URL(site.siteUrl),
   robots: {
     index: true,
     follow: true,
@@ -37,10 +37,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "bn_BD",
-    title: "ডাঃ মোঃ আবু কালাম | হৃদরোগ ও মেডিসিন বিশেষজ্ঞ",
-    description:
-      "ডাক্তারের যোগ্যতা, চেম্বারের সময়, ঠিকানা এবং সিরিয়ালের তথ্য জানুন।",
-    siteName: "Dr. Md. Abu Kalam",
+    title: `${site.name.bn} | ${site.title.bn}`,
+    description: "ডাক্তারের যোগ্যতা, চেম্বারের সময়, ঠিকানা এবং সিরিয়ালের তথ্য জানুন।",
+    siteName: site.name.en,
   },
 };
 
