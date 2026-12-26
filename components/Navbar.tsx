@@ -24,14 +24,14 @@ export default function Navbar() {
           {/* Logo / Name */}
           <Link href="/" className="flex items-center gap-2">
             <div className="w-10 h-10 bg-teal-700 rounded-full flex items-center justify-center text-white font-bold text-lg">
-              ডা
+              {site.logoText}
             </div>
             <div className="hidden sm:block">
               <p className="font-bold text-teal-800 text-sm leading-tight">
                 {t(site.name.bn, site.name.en)}
               </p>
               <p className="text-xs text-gray-500">
-                {t("হৃদরোগ বিশেষজ্ঞ", "Cardiologist")}
+                {t(site.shortTitle.bn, site.shortTitle.en)}
               </p>
             </div>
           </Link>

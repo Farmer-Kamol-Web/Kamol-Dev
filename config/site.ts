@@ -16,6 +16,15 @@ export const site = {
   title: { bn: "হৃদরোগ ও মেডিসিন বিশেষজ্ঞ", en: "Cardiologist & Medicine Specialist" },
   shortTitle: { bn: "হৃদরোগ বিশেষজ্ঞ", en: "Cardiologist" },
 
+  // Navbar-এর গোল লোগোর লেখা
+  logoText: "ডা",
+  bmdc: "A-124720",
+  position: {
+    bn: "মেডিকেল অফিসার, উপজেলা হেলথ কমপ্লেক্স, ধুনট, বগুড়া",
+    en: "Medical Officer, Upazila Health Complex, Dhunat, Bogura",
+  },
+  timeRange: { bn: "বিকাল ৩টা – রাত ৮টা", en: "3:00 PM – 8:00 PM" },
+
   // ফোন: number দিয়ে লিংক হবে, display পেজে দেখাবে
   phones: [
     { number: "01709068314", display: "01709-068314" },

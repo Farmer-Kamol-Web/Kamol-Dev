@@ -123,7 +123,7 @@ export default function ChamberPage() {
                     {t(site.day.bn, site.day.en)}
                   </p>
                   <p className="text-teal-700 font-bold text-lg">
-                    {t("বিকাল ৩টা – রাত ৮টা", "3:00 PM – 8:00 PM")}
+                    {t(site.timeRange.bn, site.timeRange.en)}
                   </p>
                 </div>
               </div>

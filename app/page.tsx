@@ -162,7 +162,7 @@ export default function Home() {
                 {t(site.day.bn, site.day.en)}
               </p>
               <p className="font-semibold text-teal-800">
-                {t("বিকাল ৩টা – রাত ৮টা", "3:00 PM – 8:00 PM")}
+                {t(site.timeRange.bn, site.timeRange.en)}
               </p>
             </div>
 

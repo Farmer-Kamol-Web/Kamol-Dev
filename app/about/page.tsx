@@ -36,10 +36,7 @@ export default function AboutPage() {
                   {t(site.name.bn, site.name.en)}
                 </h2>
                 <p className="text-teal-700 font-medium text-sm mb-4">
-                  {t(
-                    "হৃদরোগ ও মেডিসিন বিশেষজ্ঞ",
-                    "Cardiologist & Medicine Specialist",
-                  )}
+                  {t(site.title.bn, site.title.en)}
                 </p>
 
                 <div className="space-y-2 text-sm text-gray-600">
@@ -47,17 +44,14 @@ export default function AboutPage() {
                     <span className="font-medium">
                       {t("বিএমডিসি", "BMDC")}:
                     </span>{" "}
-                    A-124720
+                    {site.bmdc}
                   </p>
                   <p>
                     <span className="font-medium">
                       {t("বর্তমান পদ", "Current Position")}:
                     </span>
                     <br />
-                    {t(
-                      "মেডিকেল অফিসার, উপজেলা হেলথ কমপ্লেক্স, ধুনট, বগুড়া",
-                      "Medical Officer, Upazila Health Complex, Dhunat, Bogura",
-                    )}
+                    {t(site.position.bn, site.position.en)}
                   </p>
                 </div>
               </div>
