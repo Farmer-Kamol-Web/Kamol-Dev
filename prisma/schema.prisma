@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  SUPER_ADMIN
+  DOCTOR
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  phone        String   @unique
+  passwordHash String
+  role         Role     @default(DOCTOR)
+  createdAt    DateTime @default(now())
+}
+
+model Profile {
+  id        Int      @id @default(1)
+  data      Json
+  updatedAt DateTime @updatedAt
+}
+
+model Degree {
+  id    Int    @id @default(autoincrement())
+  bn    String
+  en    String
+  order Int    @default(0)
+}
+
+model Service {
+  id      Int    @id @default(autoincrement())
+  icon    String
+  titleBn String
+  titleEn String
+  descBn  String
+  descEn  String
+  order   Int    @default(0)
+}
+
+model Chamber {
+  id           Int           @id @default(autoincrement())
+  nameBn       String
+  nameEn       String
+  addressBn    String
+  addressEn    String
+  dayBn        String
+  dayEn        String
+  timeBn       String
+  timeEn       String
+  mapUrl       String        @default("")
+  closedOn     DateTime?     @db.Date
+  order        Int           @default(0)
+  appointments Appointment[]
+}
+
+model Feature {
+  key     String  @id
+  enabled Boolean @default(false)
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  slug      String   @unique
+  title     String
+  content   String
+  image     String   @default("")
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Appointment {
+  id        Int      @id @default(autoincrement())
+  chamberId Int
+  chamber   Chamber  @relation(fields: [chamberId], references: [id])
+  date      DateTime @db.Date
+  serial    Int
+  name      String
+  phone     String
+  createdAt DateTime @default(now())
+
+  @@unique([chamberId, date, serial])
+}
