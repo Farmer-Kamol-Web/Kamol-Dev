@@ -12,31 +12,52 @@ if (
 }
 
 export const site = {
-  name: { bn: "ডাঃ মোঃ আবু কালাম", en: "Dr. Md. Abu Kalam" },
-  title: { bn: "হৃদরোগ ও মেডিসিন বিশেষজ্ঞ", en: "Cardiologist & Medicine Specialist" },
-  shortTitle: { bn: "হৃদরোগ বিশেষজ্ঞ", en: "Cardiologist" },
+  name: {
+    "bn": "ডাঃ ডেমো রহমান",
+    "en": "Dr. Demo Rahman"
+  },
+  title: {
+    "bn": "জেনারেল ফিজিশিয়ান",
+    "en": "General Physician"
+  },
+  shortTitle: {
+    "bn": "জেনারেল ফিজিশিয়ান",
+    "en": "General Physician"
+  },
 
   // Navbar-এর গোল লোগোর লেখা
   logoText: "ডা",
-  bmdc: "A-124720",
+  bmdc: "A-000000",
   position: {
-    bn: "মেডিকেল অফিসার, উপজেলা হেলথ কমপ্লেক্স, ধুনট, বগুড়া",
-    en: "Medical Officer, Upazila Health Complex, Dhunat, Bogura",
+    "bn": "মেডিকেল অফিসার, ডেমো হেলথ সেন্টার",
+    "en": "Medical Officer, Demo Health Center"
   },
   timeRange: { bn: "বিকাল ৩টা – রাত ৮টা", en: "3:00 PM – 8:00 PM" },
 
   // ফোন: number দিয়ে লিংক হবে, display পেজে দেখাবে
   phones: [
-    { number: "01709068314", display: "01709-068314" },
-    { number: "01709068315", display: "01709-068315" },
+    {
+      "number": "01000000000",
+      "display": "01000-000000"
+    },
+    {
+      "number": "01000000001",
+      "display": "01000-000001"
+    }
   ],
-  whatsapp: "8801709068314",
+  whatsapp: "8801000000000",
 
-  location: { bn: "শেরপুর, বগুড়া", en: "Sherpur, Bogura" },
-  address: { bn: "হাসপাতাল রোড, শেরপুর, বগুড়া", en: "Hospital Road, Sherpur, Bogura" },
+  location: {
+    "bn": "ডেমো শহর",
+    "en": "Demo Town"
+  },
+  address: {
+    "bn": "হাসপাতাল রোড, ডেমো শহর",
+    "en": "Hospital Road, Demo Town"
+  },
   chamberFullAddress: {
-    bn: "শাহ্ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার, হাসপাতাল রোড, শেরপুর, বগুড়া",
-    en: "Shah Sultan Hospital & Diagnostic Center, Hospital Road, Sherpur, Bogura",
+    "bn": "ডেমো হেলথ সেন্টার, হাসপাতাল রোড, ডেমো শহর",
+    "en": "Demo Health Center, Hospital Road, Demo Town"
   },
 
   day: { bn: "প্রতি বুধবার", en: "Every Wednesday" },
@@ -47,8 +68,8 @@ export const site = {
   },
 
   footerAbout: {
-    bn: "হৃদরোগ ও মেডিসিন বিশেষজ্ঞ। প্রতি বুধবার শেরপুর, বগুড়ায় রোগী দেখেন।",
-    en: "Cardiologist & Medicine Specialist. Sees patients every Wednesday in Sherpur, Bogura.",
+    "bn": "এটি একটি ডেমো সাইট। এখানকার সব তথ্য কাল্পনিক।",
+    "en": "This is a demo site. All information here is fictional."
   },
   chamberNote: {
     bn: "নোট: সিরিয়ালের জন্য আগে থেকে যোগাযোগ করা বাঞ্ছনীয়। চেম্বার শুধুমাত্র বুধবার খোলা থাকে।",
@@ -56,112 +77,78 @@ export const site = {
   },
 
   degreesSummary: {
-    bn: "এমবিবিএস (আরএমসি), বিসিএস (স্বাস্থ্য), এফসিপিএস (কার্ডিওলজি) ফাইনাল পার্ট",
-    en: "MBBS (RMC), BCS (Health), FCPS (Cardiology) Final Part",
+    "bn": "এমবিবিএস",
+    "en": "MBBS"
   },
 
   // হোমপেজের যোগ্যতার ব্যাজ
   badges: [
-    "MBBS (RMC)",
-    "BCS (Health)",
-    "FCPS (Cardiology) Final Part",
-    "PGT (Medicine)",
-    "CMU (Ultra)",
+    "MBBS"
   ],
 
   // About পেজের শিক্ষাগত যোগ্যতার তালিকা
   degrees: [
     {
-      bn: "এমবিবিএস (রংপুর মেডিকেল কলেজ)",
-      en: "MBBS (Rangpur Medical College)",
-    },
-    { bn: "বিসিএস (স্বাস্থ্য)", en: "BCS (Health)" },
-    {
-      bn: "এফসিপিএস (কার্ডিওলজি) — ফাইনাল পার্ট",
-      en: "FCPS (Cardiology) — Final Part",
-    },
-    { bn: "পিজিটি (মেডিসিন)", en: "PGT (Medicine)" },
-    { bn: "সিএমইউ (আল্ট্রাসাউন্ড)", en: "CMU (Ultrasound)" },
+      "bn": "এমবিবিএস (ডেমো মেডিকেল কলেজ)",
+      "en": "MBBS (Demo Medical College)"
+    }
   ],
 
   // About পেজের সংক্ষিপ্ত পরিচিতি
   bio: {
-    bn: "ডাঃ মোঃ আবু কালাম একজন অভিজ্ঞ হৃদরোগ ও মেডিসিন বিশেষজ্ঞ। তিনি রাংপুর মেডিকেল কলেজ থেকে এমবিবিএস সম্পন্ন করেছেন এবং বর্তমানে এফসিপিএস (কার্ডিওলজি) ফাইনাল পার্টে অধ্যয়নরত। তিনি ধুনট উপজেলা হেলথ কমপ্লেক্সে মেডিকেল অফিসার হিসেবে কর্মরত আছেন। প্রতি বুধবার শেরপুর, বগুড়ায় শাহ্ সুলতান হসপিটালে রোগী দেখেন।",
-    en: "Dr. Md. Abu Kalam is an experienced Cardiologist and Medicine Specialist. He completed his MBBS from Rangpur Medical College and is currently pursuing FCPS (Cardiology) Final Part. He is serving as Medical Officer at Dhunat Upazila Health Complex. He sees patients every Wednesday at Shah Sultan Hospital in Sherpur, Bogura.",
+    "bn": "ডাঃ ডেমো রহমান একটি কাল্পনিক চরিত্র। ক্লায়েন্টকে সাইটের নমুনা দেখানোর জন্য এই তথ্য ব্যবহার করা হয়েছে।",
+    "en": "Dr. Demo Rahman is a fictional person, used to show clients a sample website."
   },
 
   hospital: {
-    bn: "শাহ্ সুলতান হসপিটাল অ্যান্ড ডায়াগনস্টিক সেন্টার",
-    en: "Shah Sultan Hospital & Diagnostic Center",
+    "bn": "ডেমো হেলথ সেন্টার",
+    "en": "Demo Health Center"
   },
 
   servicesIntro: {
-    bn: "হৃদরোগ ও মেডিসিন বিষয়ক সম্পূর্ণ পরামর্শ ও চিকিৎসা সেবা",
-    en: "Complete consultation and treatment services for heart disease and medicine",
+    "bn": "সাধারণ স্বাস্থ্য সমস্যার পরামর্শ ও চিকিৎসা সেবা",
+    "en": "Consultation and treatment for common health problems"
   },
 
   // সার্ভিস পেজের তালিকা (icon একটি ইমোজি)
   services: [
     {
-      icon: "❤️",
-      titleBn: "হৃদরোগ পরীক্ষা ও চিকিৎসা",
-      titleEn: "Heart Disease Checkup & Treatment",
-      descBn:
-        "বুক ব্যথা, ধড়ফড়ানি, উচ্চ রক্তচাপসহ হৃদরোগ সংক্রান্ত সকল সমস্যার পরামর্শ ও চিকিৎসা।",
-      descEn:
-        "Consultation and treatment for chest pain, palpitation, high blood pressure and all heart related problems.",
+      "icon": "🩺",
+      "titleBn": "সাধারণ রোগের চিকিৎসা",
+      "titleEn": "General Treatment",
+      "descBn": "জ্বর, সর্দি-কাশি ও সাধারণ অসুস্থতার পরামর্শ।",
+      "descEn": "Advice for fever, cough and common illness."
     },
     {
-      icon: "🩺",
-      titleBn: "মেডিসিন কনসালটেশন",
-      titleEn: "Medicine Consultation",
-      descBn:
-        "সাধারণ ও জটিল মেডিসিন সংক্রান্ত রোগের পরামর্শ ও চিকিৎসা পরিকল্পনা।",
-      descEn:
-        "Advice and treatment planning for general and complex medical conditions.",
+      "icon": "💊",
+      "titleBn": "প্রেসক্রিপশন ও ফলোআপ",
+      "titleEn": "Prescription & Follow-up",
+      "descBn": "ওষুধ নির্ধারণ ও নিয়মিত ফলোআপ।",
+      "descEn": "Prescription and regular follow-up."
     },
     {
-      icon: "📡",
-      titleBn: "আল্ট্রাসাউন্ড (CMU)",
-      titleEn: "Ultrasound (CMU)",
-      descBn: "প্রয়োজন অনুযায়ী আল্ট্রাসাউন্ড পরীক্ষার পরামর্শ ও মূল্যায়ন।",
-      descEn: "Advice and evaluation of ultrasound examinations as required.",
-    },
-    {
-      icon: "💊",
-      titleBn: "প্রেসক্রিপশন ও ফলোআপ",
-      titleEn: "Prescription & Follow-up",
-      descBn:
-        "সঠিক ওষুধ নির্ধারণ এবং নিয়মিত ফলোআপের মাধ্যমে চিকিৎসা নিশ্চিতকরণ।",
-      descEn:
-        "Accurate prescription and regular follow-up to ensure proper treatment.",
-    },
-    {
-      icon: "🏥",
-      titleBn: "রোগ নির্ণয় ও পরামর্শ",
-      titleEn: "Diagnosis & Counseling",
-      descBn:
-        "রোগীর লক্ষণ অনুযায়ী সঠিক রোগ নির্ণয় এবং জীবনযাত্রা বিষয়ক পরামর্শ।",
-      descEn: "Accurate diagnosis based on symptoms and lifestyle counseling.",
-    },
-    {
-      icon: "📋",
-      titleBn: "স্বাস্থ্য পরীক্ষা পরামর্শ",
-      titleEn: "Health Checkup Advice",
-      descBn:
-        "কোন পরীক্ষা করাতে হবে এবং কখন করাতে হবে সে বিষয়ে বিস্তারিত পরামর্শ।",
-      descEn: "Detailed advice on which tests are needed and when to do them.",
-    },
+      "icon": "📋",
+      "titleBn": "স্বাস্থ্য পরীক্ষা পরামর্শ",
+      "titleEn": "Health Checkup Advice",
+      "descBn": "কখন কোন পরীক্ষা দরকার সে বিষয়ে পরামর্শ।",
+      "descEn": "Advice on which tests are needed and when."
+    }
   ],
 
   // Google সার্চের জন্য (structured data)। সময় ২৪ ঘণ্টার ফরম্যাটে, দিনের নাম ইংরেজিতে।
   seo: {
-    specialty: "Cardiovascular",
-    streetAddress: "Hospital Road",
-    addressLocality: "Sherpur",
-    addressRegion: "Bogura",
-    addressCountry: "BD",
-    openingHours: [{ day: "Wednesday", opens: "15:00", closes: "20:00" }],
+    "specialty": "PrimaryCare",
+    "streetAddress": "Hospital Road",
+    "addressLocality": "Demo Town",
+    "addressRegion": "Demo",
+    "addressCountry": "BD",
+    "openingHours": [
+      {
+        "day": "Wednesday",
+        "opens": "15:00",
+        "closes": "20:00"
+      }
+    ]
   },
 
   // নোটিশ ব্যানার: enabled: true করলে সব পেজের ওপরে দেখাবে। বন্ধ করতে false করুন।
@@ -172,8 +159,7 @@ export const site = {
   },
 
   // গুগল ম্যাপের লিংক। Google Maps-এ চেম্বার খুঁজে Share দিয়ে পাওয়া লিংক বসালে সবচেয়ে ভালো। ফাঁকা রাখলে বাটন দেখাবে না।
-  mapUrl:
-    "https://www.google.com/maps/search/?api=1&query=Shah%20Sultan%20Hospital%20%26%20Diagnostic%20Center%2C%20Hospital%20Road%2C%20Sherpur%2C%20Bogura",
+  mapUrl: "",
 
   // WhatsApp বাটনে চাপলে এই বার্তাটা আগে থেকে লেখা অবস্থায় খুলবে
   whatsappMessage: {
@@ -182,7 +168,7 @@ export const site = {
   },
 
   heroImage: "/images/hero-bg.png",
-  photo: "/images/doctor-abu-kalam.jpeg",
+  photo: "/images/demo-doctor.svg",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://your-domain.com").replace(/\/$/, ""),
 };
 
