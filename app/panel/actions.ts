@@ -6,6 +6,8 @@ import { db } from "@/lib/db";
 import { checkPassword, createSession, destroySession, getUser, hashPassword } from "@/lib/auth";
 import { bilingual, single } from "./fields";
 import { lists } from "./lists";
+import { getSite } from "@/lib/getSite";
+import { uploadImage } from "@/lib/storage";
 import { chamberFields } from "./chamberFields";
 import { features } from "@/lib/features";
 
@@ -147,6 +149,35 @@ export async function saveChambers(formData: FormData) {
     manualNotice: { enabled: formData.get("noticeOn") === "on", bn: get("noticeBn"), en: get("noticeEn") || get("noticeBn") },
     chamberNote: { bn: get("noteBn"), en: get("noteEn") },
   });
+  updateTag("site");
+  redirect(`${back}&saved=1`);
+}
+
+export async function saveLook(formData: FormData) {
+  const panel = `/${process.env.ADMIN_PATH}`;
+  if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);
+
+  const back = `${panel}?tab=look`;
+  const get = (name: string) => String(formData.get(name) ?? "").trim();
+  const theme = get("theme") === "custom" ? get("customColor") : get("theme");
+  if (theme && !/^#[0-9a-f]{6}$/i.test(theme)) redirect(`${back}&error=image`);
+
+  const images = (["photo", "heroImage"] as const).flatMap((key) => {
+    const file = formData.get(key);
+    return file instanceof File && file.size > 0 ? [{ key, file }] : [];
+  });
+  if (images.some(({ file }) => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 1.5 * 1024 * 1024)) redirect(`${back}&error=image`);
+
+  const uploaded: Record<string, string> = {};
+  try {
+    for (const { key, file } of images) uploaded[key] = await uploadImage(file, key);
+  } catch (e) {
+    console.error(e);
+    redirect(`${back}&error=upload`);
+  }
+
+  const seo = { ...(await getSite()).seo, specialty: get("specialty"), streetAddress: get("streetAddress"), addressLocality: get("addressLocality"), addressRegion: get("addressRegion") };
+  await mergeProfile({ themeColor: theme, seo, ...uploaded });
   updateTag("site");
   redirect(`${back}&saved=1`);
 }

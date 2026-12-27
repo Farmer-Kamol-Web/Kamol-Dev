@@ -4,6 +4,7 @@ export const sections = [
   { key: "degrees", label: "ডিগ্রি", superOnly: true },
   { key: "services", label: "সার্ভিস", superOnly: true },
   { key: "chambers", label: "চেম্বার ও নোটিশ", superOnly: true },
+  { key: "look", label: "রং, ছবি ও SEO", superOnly: true },
   { key: "doctor", label: "ডাক্তারের অ্যাকাউন্ট", superOnly: true },
   { key: "features", label: "ফিচার", superOnly: true },
 ];

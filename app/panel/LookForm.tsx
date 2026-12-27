@@ -1,0 +1,38 @@
+import { getSite } from "@/lib/getSite";
+import { themes } from "@/lib/theme";
+import { saveLook } from "./actions";
+
+const input = "w-full rounded-lg border border-gray-300 px-3 py-2";
+const seoFields = [["specialty", "বিশেষত্ব (English, যেমন Cardiovascular)"], ["streetAddress", "রাস্তা (English)"], ["addressLocality", "শহর (English)"], ["addressRegion", "জেলা (English)"]] as const;
+
+export default async function LookForm() {
+  const site = await getSite();
+  const color = site.themeColor ?? "";
+  const custom = !themes.some(([v]) => v === color);
+  return (
+    <form action={saveLook} className="space-y-4">
+      <fieldset className="space-y-2">
+        <legend className="mb-1 font-semibold">থিমের রং</legend>
+        {[...themes, ["custom", "নিজের পছন্দ"] as const].map(([value, label]) => (
+          <label key={label} className="flex items-center gap-2">
+            <input type="radio" name="theme" value={value} defaultChecked={value === "custom" ? custom : value === color} />
+            {label}
+            {value === "custom" && <input type="color" name="customColor" defaultValue={custom ? color : "#0f766e"} />}
+          </label>
+        ))}
+      </fieldset>
+      {([["photo", "ডাক্তারের ছবি"], ["heroImage", "হিরো ছবি"]] as const).map(([key, label]) => (
+        <label key={key} className="block font-semibold">
+          {label} (JPG, PNG বা WEBP, সর্বোচ্চ ১.৫ MB)
+          <img src={site[key]} alt="" className="my-2 h-24 rounded-lg object-cover" />
+          <input type="file" name={key} accept="image/jpeg,image/png,image/webp" className="block w-full text-sm font-normal" />
+        </label>
+      ))}
+      <p className="font-semibold">Google সার্চের তথ্য</p>
+      {seoFields.map(([key, label]) => (
+        <input key={key} name={key} required defaultValue={site.seo[key]} placeholder={label} aria-label={label} className={input} />
+      ))}
+      <button className="w-full rounded-lg bg-teal-700 py-3 font-semibold text-white">সেভ করুন</button>
+    </form>
+  );
+}

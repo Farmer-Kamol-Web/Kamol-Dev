@@ -4,6 +4,7 @@ import { db } from "./db";
 
 type Text = { bn: string; en: string };
 export type Site = typeof defaults & {
+  themeColor?: string;
   extraChambers?: { id: number; name: Text; address: Text; day: Text; time: Text; mapUrl: string }[];
 };
 

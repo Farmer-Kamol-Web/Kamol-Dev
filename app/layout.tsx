@@ -1,4 +1,5 @@
 import { getSite } from "@/lib/getSite";
+import { themeCss } from "@/lib/theme";
 import { SiteProvider } from "@/context/SiteContext";
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
@@ -70,6 +71,7 @@ export default async function RootLayout({
   return (
     <html lang="bn">
       <body className={`${inter.variable} ${notoBengali.variable} antialiased pb-16 md:pb-0`}>
+        <style>{themeCss(site.themeColor)}</style>
         <SiteProvider site={site}>
         <LanguageProvider>
           <NoticeBanner />

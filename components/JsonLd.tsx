@@ -11,7 +11,7 @@ export default async function JsonLd() {
     alternateName: site.name.bn,
     description: site.title.en,
     url: site.siteUrl,
-    image: `${site.siteUrl}${site.photo}`,
+    image: site.photo.startsWith("http") ? site.photo : `${site.siteUrl}${site.photo}`,
     telephone: `+${site.whatsapp}`,
     medicalSpecialty: site.seo.specialty,
     address: {
