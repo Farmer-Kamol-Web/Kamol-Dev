@@ -12,6 +12,7 @@ import ChamberForm from "./ChamberForm";
 import LookForm from "./LookForm";
 import PostForm from "./PostForm";
 import FaqForm from "./FaqForm";
+import GalleryForm from "./GalleryForm";
 import SerialList from "./SerialList";
 import { enabledFeatures } from "@/lib/features";
 import { getSite } from "@/lib/getSite";
@@ -31,7 +32,7 @@ async function Panel({ searchParams }: Props) {
   if (user) {
     const isSuper = user.role === "SUPER_ADMIN";
     const active = await enabledFeatures();
-    const allowed = sections.filter((s) => (["blog", "appointment", "faq"].includes(s.key) ? active.some((f) => f.key === s.key) : isSuper || !s.superOnly));
+    const allowed = sections.filter((s) => (["blog", "appointment", "faq", "gallery"].includes(s.key) ? active.some((f) => f.key === s.key) : isSuper || !s.superOnly));
     const current = allowed.find((s) => s.key === tab) ?? allowed[0];
     return (
       <div className="w-full max-w-xl rounded-2xl bg-white p-4 shadow-md md:p-6">
@@ -67,6 +68,7 @@ async function Panel({ searchParams }: Props) {
         {error === "upload" && <p className="mb-4 text-red-600">আপলোড হয়নি। SUPABASE_URL ও SUPABASE_SERVICE_ROLE_KEY দেখুন।</p>}
         {current?.key === "appointment" && <SerialList />}
         {current?.key === "faq" && <FaqForm />}
+        {current?.key === "gallery" && <GalleryForm />}
         {current?.key === "blog" && <PostForm key={edit ?? "new"} editId={Number(edit) || 0} />}
         {error === "post" && <p className="mb-4 text-red-600">বাংলা ও ইংরেজি দুই ভাষার শিরোনাম আর লেখা দিন।</p>}
         {current?.key === "look" && <LookForm />}

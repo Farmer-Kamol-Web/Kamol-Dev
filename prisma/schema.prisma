@@ -96,3 +96,10 @@ model Faq {
   answerBn   String
   answerEn   String
 }
+
+model Photo {
+  id        Int    @id @default(autoincrement())
+  image     String
+  captionBn String @default("")
+  captionEn String @default("")
+}

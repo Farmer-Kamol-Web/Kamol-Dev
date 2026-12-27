@@ -6,6 +6,7 @@ type Text = { bn: string; en: string };
 export type Site = typeof defaults & {
   themeColor?: string;
   blog?: boolean;
+  gallery?: boolean;
   faq?: boolean;
   appointment?: boolean;
   extraChambers?: { id: number; name: Text; address: Text; day: Text; time: Text; mapUrl: string }[];
@@ -61,8 +62,11 @@ export async function getSite(): Promise<Site> {
 
   const faq = !!(await db.feature.findUnique({ where: { key: "faq" } }))?.enabled;
 
+  const gallery = !!(await db.feature.findUnique({ where: { key: "gallery" } }))?.enabled;
+
   return {
     ...site,
+    gallery,
     faq,
     appointment,
     blog,

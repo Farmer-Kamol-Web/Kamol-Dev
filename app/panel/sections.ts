@@ -10,4 +10,5 @@ export const sections = [
   { key: "blog", label: "ব্লগ", superOnly: false },
   { key: "appointment", label: "সিরিয়াল", superOnly: false },
   { key: "faq", label: "প্রশ্নোত্তর", superOnly: false },
+  { key: "gallery", label: "গ্যালারি", superOnly: false },
 ];
