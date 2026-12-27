@@ -67,8 +67,10 @@ model Feature {
 model Post {
   id        Int      @id @default(autoincrement())
   slug      String   @unique
-  title     String
-  content   String
+  titleBn   String
+  titleEn   String
+  contentBn String
+  contentEn String
   image     String   @default("")
   published Boolean  @default(false)
   createdAt DateTime @default(now())

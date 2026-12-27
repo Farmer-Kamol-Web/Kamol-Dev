@@ -10,6 +10,7 @@ import FeatureForm from "./FeatureForm";
 import ListForm from "./ListForm";
 import ChamberForm from "./ChamberForm";
 import LookForm from "./LookForm";
+import PostForm from "./PostForm";
 import { enabledFeatures } from "@/lib/features";
 import { getSite } from "@/lib/getSite";
 
@@ -18,18 +19,18 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type Props = { searchParams: Promise<{ error?: string; saved?: string; tab?: string }> };
+type Props = { searchParams: Promise<{ error?: string; saved?: string; tab?: string; edit?: string }> };
 
 async function Panel({ searchParams }: Props) {
   await connection();
   const user = await getUser();
-  const { error, saved, tab } = await searchParams;
+  const { error, saved, tab, edit } = await searchParams;
 
   if (user) {
     const isSuper = user.role === "SUPER_ADMIN";
-    const allowed = sections.filter((s) => isSuper || !s.superOnly);
+    const active = await enabledFeatures();
+    const allowed = sections.filter((s) => (s.key === "blog" ? active.some((f) => f.key === "blog") : isSuper || !s.superOnly));
     const current = allowed.find((s) => s.key === tab) ?? allowed[0];
-    const active = isSuper ? [] : await enabledFeatures();
     return (
       <div className="w-full max-w-xl rounded-2xl bg-white p-4 shadow-md md:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -52,7 +53,7 @@ async function Panel({ searchParams }: Props) {
         {error === "phone" && <p className="mb-4 text-red-600">ফোন ও WhatsApp শুধু ইংরেজি সংখ্যায় লিখুন। কিছুই সেভ হয়নি।</p>}
         {error === "input" && <p className="mb-4 text-red-600">১১ সংখ্যার ফোন ও অন্তত ৮ অক্ষরের পাসওয়ার্ড দিন।</p>}
         {error === "super" && <p className="mb-4 text-red-600">এই নম্বরটা সুপার অ্যাডমিনের।</p>}
-        {!isSuper && (
+        {!allowed.length && (
           <p className="text-gray-600">
             {active.length ? `চালু ফিচার: ${active.map((f) => f.label).join(", ")}। কাজের অংশ শিগগির যোগ হবে।` : "এখনো কোনো ফিচার চালু নেই।"}
           </p>
@@ -62,6 +63,8 @@ async function Panel({ searchParams }: Props) {
         {current?.key === "chambers" && <ChamberForm />}
         {error === "image" && <p className="mb-4 text-red-600">ছবি JPG, PNG বা WEBP এবং ১.৫ MB-এর মধ্যে হতে হবে।</p>}
         {error === "upload" && <p className="mb-4 text-red-600">আপলোড হয়নি। SUPABASE_URL ও SUPABASE_SERVICE_ROLE_KEY দেখুন।</p>}
+        {current?.key === "blog" && <PostForm key={edit ?? "new"} editId={Number(edit) || 0} />}
+        {error === "post" && <p className="mb-4 text-red-600">বাংলা ও ইংরেজি দুই ভাষার শিরোনাম আর লেখা দিন।</p>}
         {current?.key === "look" && <LookForm />}
         {current?.key === "features" && <FeatureForm />}
         {current?.key === "profile" && <ProfileForm site={await getSite()} />}

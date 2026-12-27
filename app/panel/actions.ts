@@ -87,6 +87,7 @@ export async function saveFeatures(formData: FormData) {
     const enabled = formData.get(key) === "on";
     await db.feature.upsert({ where: { key }, create: { key, enabled }, update: { enabled } });
   }
+  updateTag("site");
   redirect(`${panel}?tab=features&saved=1`);
 }
 

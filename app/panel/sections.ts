@@ -7,4 +7,5 @@ export const sections = [
   { key: "look", label: "রং, ছবি ও SEO", superOnly: true },
   { key: "doctor", label: "ডাক্তারের অ্যাকাউন্ট", superOnly: true },
   { key: "features", label: "ফিচার", superOnly: true },
+  { key: "blog", label: "ব্লগ", superOnly: false },
 ];
