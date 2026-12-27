@@ -1,10 +1,9 @@
 "use server";
 
 import { db } from "@/lib/db";
+import { getSerialLimit } from "@/lib/serialLimit";
 
 export type Result = { serial?: number; date?: string; error?: "input" | "closed" | "full" | "off" | "busy" };
-
-const LIMIT = 50; // এক চেম্বারে দিনে সর্বোচ্চ সিরিয়াল
 
 export async function book(_: Result, formData: FormData): Promise<Result> {
   const get = (name: string) => String(formData.get(name) ?? "").trim();
@@ -28,11 +27,13 @@ export async function book(_: Result, formData: FormData): Promise<Result> {
   const old = await db.appointment.findFirst({ where: { chamberId, date, phone, name } });
   if (old) return { serial: old.serial, date: day };
 
+  const limit = await getSerialLimit(); // এক চেম্বারে দিনে সর্বোচ্চ
+
   // দুজন একসাথে চাইলে unique নিয়মে একটা ব্যর্থ হয়, তখন আবার চেষ্টা
   for (let i = 0; i < 3; i++) {
     const { _max } = await db.appointment.aggregate({ where: { chamberId, date }, _max: { serial: true } });
     const serial = (_max.serial ?? 0) + 1;
-    if (serial > LIMIT) return { error: "full" };
+    if (serial > limit) return { error: "full" };
     try {
       await db.appointment.create({ data: { chamberId, date, serial, name, phone } });
       return { serial, date: day };
