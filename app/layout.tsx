@@ -1,4 +1,5 @@
-import { site } from "@/config/site";
+import { getSite } from "@/lib/getSite";
+import { SiteProvider } from "@/context/SiteContext";
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
@@ -17,38 +18,41 @@ const notoBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${site.name.bn} | ${site.shortTitle.bn}`,
-    template: `%s | ${site.name.bn}`,
-  },
-  description: `${site.name.bn} — ${site.title.bn}। যোগ্যতা, চেম্বারের ঠিকানা, রোগী দেখার সময় এবং সিরিয়ালের জন্য যোগাযোগের তথ্য জানুন।`,
-  keywords: [
-    site.name.bn,
-    site.name.en,
-    site.shortTitle.bn,
-    site.title.en,
-    site.location.bn,
-  ],
-  metadataBase: new URL(site.siteUrl),
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    type: "website",
-    locale: "bn_BD",
-    title: `${site.name.bn} | ${site.title.bn}`,
-    description: "ডাক্তারের যোগ্যতা, চেম্বারের সময়, ঠিকানা এবং সিরিয়ালের তথ্য জানুন।",
-    siteName: site.name.en,
-    images: [{ url: site.photo, alt: site.name.en }],
-  },
-  twitter: {
-    card: "summary",
-    title: `${site.name.bn} | ${site.title.bn}`,
-    images: [site.photo],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSite();
+  return {
+    title: {
+      default: `${site.name.bn} | ${site.shortTitle.bn}`,
+      template: `%s | ${site.name.bn}`,
+    },
+    description: `${site.name.bn} — ${site.title.bn}। যোগ্যতা, চেম্বারের ঠিকানা, রোগী দেখার সময় এবং সিরিয়ালের জন্য যোগাযোগের তথ্য জানুন।`,
+    keywords: [
+      site.name.bn,
+      site.name.en,
+      site.shortTitle.bn,
+      site.title.en,
+      site.location.bn,
+    ],
+    metadataBase: new URL(site.siteUrl),
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      type: "website",
+      locale: "bn_BD",
+      title: `${site.name.bn} | ${site.title.bn}`,
+      description: "ডাক্তারের যোগ্যতা, চেম্বারের সময়, ঠিকানা এবং সিরিয়ালের তথ্য জানুন।",
+      siteName: site.name.en,
+      images: [{ url: site.photo, alt: site.name.en }],
+    },
+    twitter: {
+      card: "summary",
+      title: `${site.name.bn} | ${site.title.bn}`,
+      images: [site.photo],
+    },
+  };
+}
 
 import { LanguageProvider } from "@/context/LanguageContext";
 import Navbar from "@/components/Navbar";
@@ -57,14 +61,16 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import JsonLd from "@/components/JsonLd";
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const site = await getSite();
   return (
     <html lang="bn">
       <body className={`${inter.variable} ${notoBengali.variable} antialiased pb-16 md:pb-0`}>
+        <SiteProvider site={site}>
         <LanguageProvider>
           <NoticeBanner />
           <Navbar />
@@ -74,6 +80,7 @@ export default function RootLayout({
           <MobileBottomBar />
           <JsonLd />
         </LanguageProvider>
+        </SiteProvider>
       </body>
     </html>
   );

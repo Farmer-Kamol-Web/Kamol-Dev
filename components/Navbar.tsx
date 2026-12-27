@@ -1,11 +1,12 @@
 "use client";
 
-import { site } from "@/config/site";
+import { useSite } from "@/context/SiteContext";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useState } from "react";
 
 export default function Navbar() {
+  const { site } = useSite();
   const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 

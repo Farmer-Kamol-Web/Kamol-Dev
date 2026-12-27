@@ -1,11 +1,12 @@
 "use client";
 
-import { site } from "@/config/site";
+import { useSite } from "@/context/SiteContext";
 import { useLanguage } from "@/context/LanguageContext";
 
 // সাইটের ওপরের নোটিশ ব্যানার।
 // চালু/বন্ধ করা এবং লেখা বদলানো সবই site.ts-এর notice ঘর থেকে হয়।
 export default function NoticeBanner() {
+  const { site } = useSite();
   const { t } = useLanguage();
   const text = t(site.notice.bn, site.notice.en).trim();
 

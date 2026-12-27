@@ -1,10 +1,11 @@
 "use client";
 
-import { site } from "@/config/site";
+import { useSite } from "@/context/SiteContext";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutPage() {
+  const { site } = useSite();
   const { t } = useLanguage();
 
   return (

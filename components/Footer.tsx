@@ -1,11 +1,12 @@
 "use client";
 
-import { site, whatsappLink } from "@/config/site";
+import { useSite } from "@/context/SiteContext";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
 
 export default function Footer() {
+  const { site, whatsappLink } = useSite();
   const { t } = useLanguage();
   const [currentYear, setCurrentYear] = useState<number | null>(null);
 

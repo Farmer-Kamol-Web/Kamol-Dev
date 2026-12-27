@@ -1,8 +1,10 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { checkPassword, createSession, destroySession } from "@/lib/auth";
+import { checkPassword, createSession, destroySession, getUser } from "@/lib/auth";
+import { bilingual, single } from "./fields";
 
 // একই নম্বরে ১৫ মিনিটে ৫ বার ভুল হলে সাময়িক বন্ধ
 const fails = new Map<string, { count: number; until: number }>();
@@ -33,4 +35,24 @@ export async function login(formData: FormData) {
 export async function logout() {
   await destroySession();
   redirect(`/${process.env.ADMIN_PATH}`);
+}
+export async function saveProfile(formData: FormData) {
+  const panel = `/${process.env.ADMIN_PATH}`;
+  if (!(await getUser())) redirect(panel);
+
+  const get = (name: string) => String(formData.get(name) ?? "").trim();
+  const v = Object.fromEntries(single.map(([key]) => [key, get(key)]));
+  const phone = (n: string) => ({ number: n, display: n.length === 11 ? `${n.slice(0, 5)}-${n.slice(5)}` : n });
+  if (![v.phone1, v.phone2, v.whatsapp].every((n) => /^\d{8,15}$/.test(n))) redirect(`${panel}?error=phone`);
+
+  const data = {
+    ...Object.fromEntries(bilingual.map(([key]) => [key, { bn: get(`${key}.bn`), en: get(`${key}.en`) }])),
+    logoText: v.logoText,
+    bmdc: v.bmdc,
+    whatsapp: v.whatsapp,
+    phones: [phone(v.phone1), phone(v.phone2)],
+  };
+  await db.profile.upsert({ where: { id: 1 }, create: { id: 1, data }, update: { data } });
+  updateTag("site");
+  redirect(`${panel}?saved=1`);
 }

@@ -1,8 +1,9 @@
-import { site } from "@/config/site";
+import { getSite } from "@/lib/getSite";
 
 // Google-এর মতো সার্চ ইঞ্জিনকে ডাক্তারের তথ্য বোঝানোর জন্য (Physician structured data)।
 // সব মান site.ts থেকে আসে, এখানে কিছু বদলাতে হয় না।
-export default function JsonLd() {
+export default async function JsonLd() {
+  const site = await getSite();
   const data = {
     "@context": "https://schema.org",
     "@type": "Physician",

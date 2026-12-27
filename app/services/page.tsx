@@ -1,9 +1,10 @@
 "use client";
 
-import { site } from "@/config/site";
+import { useSite } from "@/context/SiteContext";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function ServicesPage() {
+  const { site } = useSite();
   const { t } = useLanguage();
 
   const services = site.services;

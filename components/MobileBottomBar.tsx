@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site, whatsappLink } from "@/config/site";
+import { useSite } from "@/context/SiteContext";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function MobileBottomBar() {
+  const { site, whatsappLink } = useSite();
   const { t, language } = useLanguage();
   const pathname = usePathname();
 
