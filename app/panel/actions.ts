@@ -153,6 +153,24 @@ export async function saveChambers(formData: FormData) {
   redirect(`${back}&saved=1`);
 }
 
+// শুধু রং আর দুই ছবি ডিফল্টে ফেরে, লেখা তথ্য থাকে
+export async function resetDesign(formData: FormData) {
+  const panel = `/${process.env.ADMIN_PATH}`;
+  if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);
+  if (formData.get("sure") !== "on") redirect(`${panel}?tab=look`);
+
+  const row = await db.profile.findUnique({ where: { id: 1 } });
+  if (row) {
+    const data = { ...(row.data as Record<string, string>) };
+    delete data.themeColor;
+    delete data.photo;
+    delete data.heroImage;
+    await db.profile.update({ where: { id: 1 }, data: { data } });
+    updateTag("site");
+  }
+  redirect(`${panel}?tab=look&saved=1`);
+}
+
 export async function saveLook(formData: FormData) {
   const panel = `/${process.env.ADMIN_PATH}`;
   if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);

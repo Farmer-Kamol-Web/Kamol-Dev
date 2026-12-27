@@ -1,6 +1,6 @@
 import { getSite } from "@/lib/getSite";
 import { themes } from "@/lib/theme";
-import { saveLook } from "./actions";
+import { resetDesign, saveLook } from "./actions";
 
 const input = "w-full rounded-lg border border-gray-300 px-3 py-2";
 const seoFields = [["specialty", "বিশেষত্ব (English, যেমন Cardiovascular)"], ["streetAddress", "রাস্তা (English)"], ["addressLocality", "শহর (English)"], ["addressRegion", "জেলা (English)"]] as const;
@@ -10,7 +10,8 @@ export default async function LookForm() {
   const color = site.themeColor ?? "";
   const custom = !themes.some(([v]) => v === color);
   return (
-    <form action={saveLook} className="space-y-4">
+    <>
+    <form key={`${color}${site.photo}${site.heroImage}`} action={saveLook} className="space-y-4">
       <fieldset className="space-y-2">
         <legend className="mb-1 font-semibold">থিমের রং</legend>
         {[...themes, ["custom", "নিজের পছন্দ"] as const].map(([value, label]) => (
@@ -34,5 +35,12 @@ export default async function LookForm() {
       ))}
       <button className="w-full rounded-lg bg-teal-700 py-3 font-semibold text-white">সেভ করুন</button>
     </form>
+    <form action={resetDesign} className="mt-8 space-y-3 rounded-lg border border-red-200 p-3">
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" name="sure" required /> আমি নিশ্চিত (রং ও ছবি ডিফল্ট হবে, লেখা তথ্য থাকবে)
+      </label>
+      <button className="w-full rounded-lg border border-red-600 py-3 font-semibold text-red-700">ডিফল্ট ডিজাইনে ফিরে যান</button>
+    </form>
+    </>
   );
 }
