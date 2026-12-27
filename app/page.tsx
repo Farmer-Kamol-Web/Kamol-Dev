@@ -13,7 +13,7 @@ export default function Home() {
     <main className="min-h-screen">
       {/* Hero Section */}
       <section
-        className="relative overflow-hidden bg-teal-900 text-white py-16 md:py-24"
+        className="relative overflow-hidden bg-teal-900 text-white pt-16 pb-28 md:pt-24 md:pb-36"
       >
         <Image
           src={site.heroImage}
@@ -34,26 +34,26 @@ export default function Home() {
           <div className="flex flex-col md:flex-row items-center gap-10">
             {/* Left Content */}
             <div className="flex-1 text-center md:text-left">
-              <p className="text-teal-200 font-medium mb-2">
+              <p className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-sm font-medium text-teal-100 backdrop-blur">
                 {t(site.title.bn, site.title.en)}
               </p>
-              <h1 className="text-3xl md:text-5xl font-bold mb-4 leading-tight">
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 leading-tight">
                 {t(site.name.bn, site.name.en)}
               </h1>
-              <p className="text-teal-100 text-lg mb-6 max-w-xl">
+              <p className="text-teal-100 text-lg mb-8 max-w-xl">
                 {t(site.degreesSummary.bn, site.degreesSummary.en)}
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <a
-                  href={`tel:${site.phones[0].number}`}
-                  className="bg-white text-teal-800 font-semibold px-6 py-3 rounded-lg hover:bg-teal-50 transition text-center"
+                  href={site.appointment ? "/appointment" : `tel:${site.phones[0].number}`}
+                  className="rounded-full bg-white px-8 py-3 text-center font-semibold text-teal-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-teal-50"
                 >
-                  {t("সিরিয়াল নিন", "Book Serial")}
+                  {t("সিরিয়াল নিন", "Book Serial")}
                 </a>
                 <Link
                   href="/chamber"
-                  className="border-2 border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition text-center"
+                  className="border border-white/50 text-white font-semibold px-8 py-3 rounded-full backdrop-blur hover:bg-white/10 transition text-center"
                 >
                   {t("চেম্বার দেখুন", "View Chamber")}
                 </Link>
@@ -62,7 +62,7 @@ export default function Home() {
 
             {/* Right - Doctor's Real Photo */}
             <div className="flex-shrink-0">
-              <div className="relative w-48 h-48 md:w-68 md:h-68 overflow-hidden rounded-full border-4 border-white/70 shadow-xl">
+              <div className="relative w-48 h-48 md:w-68 md:h-68 overflow-hidden rounded-full border-4 border-white/80 shadow-2xl ring-8 ring-white/15">
                 <Image
                   src={site.photo}
                   alt={`${site.name.bn} — ${site.title.bn}`}
@@ -78,65 +78,11 @@ export default function Home() {
       </section>
 
       {/* Quick Info Cards */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-600 via-teal-700 to-emerald-500 py-16 text-white md:py-24">
-        {/* Decorative curved background */}
-        <svg
-          className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
-          viewBox="0 0 1440 600"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="heroWave" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#064e3b" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0.15" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M0 0H420C300 140 160 180 0 220Z"
-            fill="#047857"
-            opacity="0.55"
-          />
-          <path
-            d="M0 410C300 570 700 600 1440 390V600H0Z"
-            fill="#6ee7b7"
-            opacity="0.6"
-          />
-          <path
-            d="M0 465C360 610 820 600 1440 435V600H0Z"
-            fill="#a7f3d0"
-            opacity="0.5"
-          />
-          <path
-            d="M0 510C420 630 950 610 1440 480V600H0Z"
-            fill="url(#heroWave)"
-          />
-          <g
-            fill="none"
-            stroke="#d1fae5"
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            opacity="0.35"
-          >
-            <path d="M30 300H95L110 275L130 330L150 240L172 300H215" />
-            <path d="M1230 220H1290L1310 195L1330 245L1350 165L1370 220H1430" />
-          </g>
-          <g
-            fill="none"
-            stroke="#d1fae5"
-            strokeWidth="5"
-            strokeLinecap="round"
-            opacity="0.45"
-          >
-            <path d="M1330 75V125M1305 100H1355" />
-            <path d="M90 340V380M70 360H110" />
-          </g>
-        </svg>
+      <section className="relative z-10 -mt-16 md:-mt-20">
         <div className="container-custom">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {/* Chamber Time */}
-            <div className="group rounded-2xl border border-teal-100 bg-teal-50/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg">
+            <div className="group rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg">
               <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 transition-colors group-hover:bg-teal-700 group-hover:text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -168,7 +114,7 @@ export default function Home() {
             </div>
 
             {/* Chamber Address */}
-            <div className="group rounded-2xl border border-blue-100 bg-blue-50/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg">
+            <div className="group rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg">
               <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -197,7 +143,7 @@ export default function Home() {
             </div>
 
             {/* Appointment Numbers */}
-            <div className="group rounded-2xl border border-rose-100 bg-rose-50/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-rose-300 hover:shadow-lg">
+            <div className="group rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-rose-300 hover:shadow-lg">
               <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-700 transition-colors group-hover:bg-rose-700 group-hover:text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -244,8 +190,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Services preview */}
+      <section className="py-16">
+        <div className="container-custom text-center">
+          <h2 className="mb-8 text-2xl font-bold text-gray-900 md:text-3xl">{t("যেসব সেবা পাবেন", "How I Can Help")}</h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {site.services.slice(0, 3).map((s) => (
+              <div key={s.titleEn} className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div className="mb-3 text-4xl">{s.icon}</div>
+                <h3 className="mb-2 font-bold text-gray-900">{t(s.titleBn, s.titleEn)}</h3>
+                <p className="text-sm text-gray-600">{t(s.descBn, s.descEn)}</p>
+              </div>
+            ))}
+          </div>
+          <Link href="/services" className="mt-8 inline-block font-semibold text-teal-700 hover:underline">{t("সব সার্ভিস দেখুন →", "View all services →")}</Link>
+        </div>
+      </section>
+
       {/* Qualifications */}
-      <section className="py-12 bg-gray-50">
+      <section className="py-16 bg-teal-50/60">
         <div className="container-custom text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">
             {t("যোগ্যতা ও অভিজ্ঞতা", "Qualifications & Experience")}

@@ -59,6 +59,17 @@ export default function Footer() {
                   {t("যোগাযোগ", "Contact")}
                 </Link>
               </li>
+              {([
+                [site.appointment, "/appointment", "সিরিয়াল নিন", "Book Serial"],
+                [site.blog, "/blog", "ব্লগ", "Blog"],
+                [site.gallery, "/gallery", "গ্যালারি", "Gallery"],
+                [site.faq, "/faq", "প্রশ্নোত্তর", "FAQ"],
+                [site.testimonials, "/testimonials", "রোগীর মতামত", "Reviews"],
+              ] as const).filter(([on]) => on).map(([, href, bn, en]) => (
+                <li key={href}>
+                  <Link href={href} className="hover:text-white transition">{t(bn, en)}</Link>
+                </li>
+              ))}
             </ul>
           </div>
 
