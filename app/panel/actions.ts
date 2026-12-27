@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { checkPassword, createSession, destroySession, getUser, hashPassword } from "@/lib/auth";
 import { bilingual, single } from "./fields";
 import { lists } from "./lists";
+import { chamberFields } from "./chamberFields";
 import { features } from "@/lib/features";
 
 // একই নম্বরে ১৫ মিনিটে ৫ বার ভুল হলে সাময়িক বন্ধ
@@ -54,7 +55,7 @@ export async function saveProfile(formData: FormData) {
     whatsapp: v.whatsapp,
     phones: [phone(v.phone1), phone(v.phone2)],
   };
-  await db.profile.upsert({ where: { id: 1 }, create: { id: 1, data }, update: { data } });
+  await mergeProfile(data);
   updateTag("site");
   redirect(`${panel}?saved=1`);
 }
@@ -109,6 +110,43 @@ export async function saveList(formData: FormData) {
   } else {
     await db.$transaction([db.service.deleteMany(), db.service.createMany({ data: data as unknown as { icon: string; titleBn: string; titleEn: string; descBn: string; descEn: string }[] })]);
   }
+  updateTag("site");
+  redirect(`${back}&saved=1`);
+}
+
+// আগের অন্য তথ্য রেখে প্রোফাইল আপডেট
+async function mergeProfile(patch: object) {
+  const old = (await db.profile.findUnique({ where: { id: 1 } }))?.data as object | undefined;
+  const data = { ...old, ...patch };
+  await db.profile.upsert({ where: { id: 1 }, create: { id: 1, data }, update: { data } });
+}
+
+export async function saveChambers(formData: FormData) {
+  const panel = `/${process.env.ADMIN_PATH}`;
+  if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);
+
+  const back = `${panel}?tab=chambers`;
+  const get = (name: string) => String(formData.get(name) ?? "").trim();
+  const rows = [];
+  for (let i = 0; formData.has(`${i}.id`); i++) {
+    const v = Object.fromEntries(chamberFields.map(([key]) => [key, get(`${i}.${key}`)])) as Record<(typeof chamberFields)[number][0], string>;
+    const mapUrl = get(`${i}.mapUrl`);
+    const closed = get(`${i}.closedOn`);
+    const filled = Object.values(v).filter(Boolean).length;
+    if (!filled && !mapUrl && !closed) continue;
+    if (filled < chamberFields.length || (mapUrl && !mapUrl.startsWith("https://"))) redirect(`${back}&error=row`);
+    rows.push({ id: Number(get(`${i}.id`)), data: { ...v, mapUrl, closedOn: closed ? new Date(closed) : null, order: rows.length } });
+  }
+  if (!rows.length) redirect(`${back}&error=row`);
+
+  await db.$transaction([
+    db.chamber.deleteMany({ where: { id: { notIn: rows.map((r) => r.id).filter(Boolean) } } }),
+    ...rows.map((r) => (r.id ? db.chamber.update({ where: { id: r.id }, data: r.data }) : db.chamber.create({ data: r.data }))),
+  ]);
+  await mergeProfile({
+    manualNotice: { enabled: formData.get("noticeOn") === "on", bn: get("noticeBn"), en: get("noticeEn") || get("noticeBn") },
+    chamberNote: { bn: get("noteBn"), en: get("noteEn") },
+  });
   updateTag("site");
   redirect(`${back}&saved=1`);
 }

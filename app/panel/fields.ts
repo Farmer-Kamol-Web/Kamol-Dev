@@ -1,7 +1,7 @@
 export const bilingual = [
   ["name", "নাম"], ["title", "পদবি"], ["shortTitle", "ছোট পদবি"], ["position", "বর্তমান কর্মস্থল ও পদ"],
-  ["degreesSummary", "ডিগ্রি (সংক্ষেপে)"], ["hospital", "হাসপাতাল"], ["location", "এলাকা"], ["address", "ঠিকানা"],
-  ["chamberFullAddress", "চেম্বারের পূর্ণ ঠিকানা"], ["bio", "পরিচিতি"], ["servicesIntro", "সার্ভিসের ভূমিকা"], ["footerAbout", "ফুটারের লেখা"],
+  ["degreesSummary", "ডিগ্রি (সংক্ষেপে)"], ["location", "এলাকা"], ["address", "ঠিকানা"],
+  ["bio", "পরিচিতি"], ["servicesIntro", "সার্ভিসের ভূমিকা"], ["footerAbout", "ফুটারের লেখা"],
 ] as const;
 
 export const single = [

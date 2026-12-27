@@ -230,6 +230,23 @@ export default function ChamberPage() {
           </div>
         </div>
 
+        {site.extraChambers?.length ? (
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {site.extraChambers.map((c) => (
+              <div key={c.id} className="rounded-xl border border-gray-200 bg-white p-5">
+                <h2 className="text-lg font-bold text-gray-900">{t(c.name.bn, c.name.en)}</h2>
+                <p className="text-gray-600">{t(c.address.bn, c.address.en)}</p>
+                <p className="mt-2 font-semibold text-teal-700">{t(c.day.bn, c.day.en)} • {t(c.time.bn, c.time.en)}</p>
+                {c.mapUrl && (
+                  <a href={c.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block underline">
+                    {t("ম্যাপে দেখুন", "View on map")}
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : null}
+
         {/* Note */}
         <div className="mt-10 bg-amber-50 border border-amber-200 rounded-xl p-5 text-center">
           <p className="text-amber-800 text-sm">
