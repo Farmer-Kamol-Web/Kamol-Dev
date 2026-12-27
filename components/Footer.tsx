@@ -4,6 +4,7 @@ import { useSite } from "@/context/SiteContext";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import Link from "next/link";
+import HospitalScene from "@/components/HospitalScene";
 
 export default function Footer() {
   const { site, whatsappLink } = useSite();
@@ -15,7 +16,9 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="bg-teal-900 text-white mt-16">
+    <>
+    <HospitalScene />
+    <footer className="bg-teal-900 text-white">
       <div className="container-custom py-10">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
           {/* About */}
@@ -142,5 +145,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </>
   );
 }
