@@ -3,7 +3,7 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { checkPassword, createSession, destroySession, getUser } from "@/lib/auth";
+import { checkPassword, createSession, destroySession, getUser, hashPassword } from "@/lib/auth";
 import { bilingual, single } from "./fields";
 
 // একই নম্বরে ১৫ মিনিটে ৫ বার ভুল হলে সাময়িক বন্ধ
@@ -55,4 +55,21 @@ export async function saveProfile(formData: FormData) {
   await db.profile.upsert({ where: { id: 1 }, create: { id: 1, data }, update: { data } });
   updateTag("site");
   redirect(`${panel}?saved=1`);
+}
+
+export async function saveDoctor(formData: FormData) {
+  const panel = `/${process.env.ADMIN_PATH}`;
+  if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);
+
+  const phone = String(formData.get("phone") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+  const back = `${panel}?tab=doctor`;
+  if (!/^\d{11}$/.test(phone) || password.length < 8) redirect(`${back}&error=input`);
+
+  const old = await db.user.findUnique({ where: { phone } });
+  if (old?.role === "SUPER_ADMIN") redirect(`${back}&error=super`);
+
+  const passwordHash = hashPassword(password);
+  await db.user.upsert({ where: { phone }, create: { phone, passwordHash, role: "DOCTOR" }, update: { passwordHash } });
+  redirect(`${back}&saved=1`);
 }

@@ -4,6 +4,8 @@ import { connection } from "next/server";
 import { getUser } from "@/lib/auth";
 import { login, logout } from "./actions";
 import ProfileForm from "./ProfileForm";
+import DoctorForm from "./DoctorForm";
+import { sections } from "./sections";
 import { getSite } from "@/lib/getSite";
 
 export const metadata: Metadata = {
@@ -11,26 +13,41 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-type Props = { searchParams: Promise<{ error?: string; saved?: string }> };
+type Props = { searchParams: Promise<{ error?: string; saved?: string; tab?: string }> };
 
 async function Panel({ searchParams }: Props) {
   await connection();
   const user = await getUser();
-  const { error, saved } = await searchParams;
+  const { error, saved, tab } = await searchParams;
 
   if (user) {
+    const isSuper = user.role === "SUPER_ADMIN";
+    const allowed = sections.filter((s) => isSuper || !s.superOnly);
+    const current = allowed.find((s) => s.key === tab) ?? allowed[0];
     return (
-      <div className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-md">
-        <h1 className="mb-2 text-xl font-bold">অ্যাডমিন প্যানেল</h1>
-        <p className="mb-6 text-sm text-gray-600">
-          {user.phone} • {user.role === "SUPER_ADMIN" ? "সুপার অ্যাডমিন" : "ডাক্তার"}
-        </p>
+      <div className="w-full max-w-xl rounded-2xl bg-white p-4 shadow-md md:p-6">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-bold">অ্যাডমিন প্যানেল</h1>
+            <p className="text-sm text-gray-600">{user.phone} • {isSuper ? "সুপার অ্যাডমিন" : "ডাক্তার"}</p>
+          </div>
+          <form action={logout}>
+            <button className="rounded-lg bg-gray-800 px-4 py-2 text-sm font-semibold text-white">লগআউট</button>
+          </form>
+        </div>
+        <nav className="mb-5 flex gap-2 overflow-x-auto border-b pb-3">
+          {allowed.map((s) => (
+            <a key={s.key} href={`/${process.env.ADMIN_PATH}?tab=${s.key}`} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${s.key === current.key ? "bg-teal-700 text-white" : "bg-slate-100"}`}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
         {saved && <p className="mb-4 text-green-700">✓ সেভ হয়েছে</p>}
         {error === "phone" && <p className="mb-4 text-red-600">ফোন ও WhatsApp শুধু ইংরেজি সংখ্যায় লিখুন। কিছুই সেভ হয়নি।</p>}
-        <ProfileForm site={await getSite()} />
-        <form action={logout} className="mt-4">
-          <button className="w-full rounded-lg bg-gray-800 py-3 font-semibold text-white">লগআউট</button>
-        </form>
+        {error === "input" && <p className="mb-4 text-red-600">১১ সংখ্যার ফোন ও অন্তত ৮ অক্ষরের পাসওয়ার্ড দিন।</p>}
+        {error === "super" && <p className="mb-4 text-red-600">এই নম্বরটা সুপার অ্যাডমিনের।</p>}
+        {current.key === "profile" && <ProfileForm site={await getSite()} />}
+        {current.key === "doctor" && <DoctorForm />}
       </div>
     );
   }
