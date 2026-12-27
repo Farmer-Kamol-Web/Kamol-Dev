@@ -143,6 +143,7 @@ export async function saveChambers(formData: FormData) {
   if (!rows.length) redirect(`${back}&error=row`);
 
   await db.$transaction([
+    db.appointment.deleteMany({ where: { chamberId: { notIn: rows.map((r) => r.id).filter(Boolean) } } }),
     db.chamber.deleteMany({ where: { id: { notIn: rows.map((r) => r.id).filter(Boolean) } } }),
     ...rows.map((r) => (r.id ? db.chamber.update({ where: { id: r.id }, data: r.data }) : db.chamber.create({ data: r.data }))),
   ]);

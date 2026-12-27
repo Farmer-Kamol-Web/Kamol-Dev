@@ -8,4 +8,5 @@ export const sections = [
   { key: "doctor", label: "ডাক্তারের অ্যাকাউন্ট", superOnly: true },
   { key: "features", label: "ফিচার", superOnly: true },
   { key: "blog", label: "ব্লগ", superOnly: false },
+  { key: "appointment", label: "সিরিয়াল", superOnly: false },
 ];

@@ -16,6 +16,7 @@ export default function Navbar() {
     { href: "/services", bn: "সার্ভিস", en: "Services" },
     { href: "/chamber", bn: "চেম্বার", en: "Chamber" },
     ...(site.blog ? [{ href: "/blog", bn: "ব্লগ", en: "Blog" }] : []),
+    ...(site.appointment ? [{ href: "/appointment", bn: "সিরিয়াল", en: "Appointment" }] : []),
     { href: "/contact", bn: "যোগাযোগ", en: "Contact" },
   ];
 

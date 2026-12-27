@@ -6,6 +6,7 @@ type Text = { bn: string; en: string };
 export type Site = typeof defaults & {
   themeColor?: string;
   blog?: boolean;
+  appointment?: boolean;
   extraChambers?: { id: number; name: Text; address: Text; day: Text; time: Text; mapUrl: string }[];
 };
 
@@ -55,8 +56,11 @@ export async function getSite(): Promise<Site> {
 
   const blog = !!(await db.feature.findUnique({ where: { key: "blog" } }))?.enabled;
 
+  const appointment = !!(await db.feature.findUnique({ where: { key: "appointment" } }))?.enabled;
+
   return {
     ...site,
+    appointment,
     blog,
     // হোমপেজের ব্যাজ আসে প্রোফাইলের "ডিগ্রি (সংক্ষেপে)" থেকে
     badges: row ? site.degreesSummary.en.split(",").map((s) => s.trim()).filter(Boolean) : site.badges,

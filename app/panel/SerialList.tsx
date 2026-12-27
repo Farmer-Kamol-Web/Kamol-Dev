@@ -1,0 +1,40 @@
+import { db } from "@/lib/db";
+import { requireFeature } from "@/lib/features";
+
+async function remove(formData: FormData) {
+  "use server";
+  await requireFeature("appointment");
+  await db.appointment.delete({ where: { id: Number(formData.get("id")) } });
+  const { redirect } = await import("next/navigation");
+  redirect(`/${process.env.ADMIN_PATH}?tab=appointment`);
+}
+
+export default async function SerialList() {
+  await requireFeature("appointment");
+  const today = new Date(new Date(Date.now() + 6 * 3600_000).toISOString().slice(0, 10));
+  const rows = await db.appointment.findMany({
+    where: { date: { gte: today } },
+    include: { chamber: true },
+    orderBy: [{ date: "asc" }, { chamberId: "asc" }, { serial: "asc" }],
+  });
+
+  return (
+    <div className="space-y-2">
+      {!rows.length && <p className="text-gray-600">এখনো কোনো সিরিয়াল নেই।</p>}
+      {rows.map((a) => (
+        <div key={a.id} className="rounded-lg border p-3">
+          <p className="font-semibold">#{a.serial} {a.name}</p>
+          <p className="text-sm text-gray-600">{a.date.toISOString().slice(0, 10)} • {a.chamber.nameBn}</p>
+          <a href={`tel:${a.phone}`} className="text-sm text-teal-700 underline">{a.phone}</a>
+          <details className="text-sm">
+            <summary className="cursor-pointer text-red-600">বাতিল</summary>
+            <form action={remove}>
+              <input type="hidden" name="id" value={a.id} />
+              <button className="underline">হ্যাঁ, বাতিল করুন</button>
+            </form>
+          </details>
+        </div>
+      ))}
+    </div>
+  );
+}
