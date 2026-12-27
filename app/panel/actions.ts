@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { checkPassword, createSession, destroySession, getUser, hashPassword } from "@/lib/auth";
 import { bilingual, single } from "./fields";
+import { features } from "@/lib/features";
 
 // একই নম্বরে ১৫ মিনিটে ৫ বার ভুল হলে সাময়িক বন্ধ
 const fails = new Map<string, { count: number; until: number }>();
@@ -38,7 +39,7 @@ export async function logout() {
 }
 export async function saveProfile(formData: FormData) {
   const panel = `/${process.env.ADMIN_PATH}`;
-  if (!(await getUser())) redirect(panel);
+  if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);
 
   const get = (name: string) => String(formData.get(name) ?? "").trim();
   const v = Object.fromEntries(single.map(([key]) => [key, get(key)]));
@@ -72,4 +73,15 @@ export async function saveDoctor(formData: FormData) {
   const passwordHash = hashPassword(password);
   await db.user.upsert({ where: { phone }, create: { phone, passwordHash, role: "DOCTOR" }, update: { passwordHash } });
   redirect(`${back}&saved=1`);
+}
+
+export async function saveFeatures(formData: FormData) {
+  const panel = `/${process.env.ADMIN_PATH}`;
+  if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);
+
+  for (const { key } of features) {
+    const enabled = formData.get(key) === "on";
+    await db.feature.upsert({ where: { key }, create: { key, enabled }, update: { enabled } });
+  }
+  redirect(`${panel}?tab=features&saved=1`);
 }

@@ -6,6 +6,8 @@ import { login, logout } from "./actions";
 import ProfileForm from "./ProfileForm";
 import DoctorForm from "./DoctorForm";
 import { sections } from "./sections";
+import FeatureForm from "./FeatureForm";
+import { enabledFeatures } from "@/lib/features";
 import { getSite } from "@/lib/getSite";
 
 export const metadata: Metadata = {
@@ -24,6 +26,7 @@ async function Panel({ searchParams }: Props) {
     const isSuper = user.role === "SUPER_ADMIN";
     const allowed = sections.filter((s) => isSuper || !s.superOnly);
     const current = allowed.find((s) => s.key === tab) ?? allowed[0];
+    const active = isSuper ? [] : await enabledFeatures();
     return (
       <div className="w-full max-w-xl rounded-2xl bg-white p-4 shadow-md md:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
@@ -37,7 +40,7 @@ async function Panel({ searchParams }: Props) {
         </div>
         <nav className="mb-5 flex gap-2 overflow-x-auto border-b pb-3">
           {allowed.map((s) => (
-            <a key={s.key} href={`/${process.env.ADMIN_PATH}?tab=${s.key}`} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${s.key === current.key ? "bg-teal-700 text-white" : "bg-slate-100"}`}>
+            <a key={s.key} href={`/${process.env.ADMIN_PATH}?tab=${s.key}`} className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold ${s.key === current?.key ? "bg-teal-700 text-white" : "bg-slate-100"}`}>
               {s.label}
             </a>
           ))}
@@ -46,8 +49,14 @@ async function Panel({ searchParams }: Props) {
         {error === "phone" && <p className="mb-4 text-red-600">ফোন ও WhatsApp শুধু ইংরেজি সংখ্যায় লিখুন। কিছুই সেভ হয়নি।</p>}
         {error === "input" && <p className="mb-4 text-red-600">১১ সংখ্যার ফোন ও অন্তত ৮ অক্ষরের পাসওয়ার্ড দিন।</p>}
         {error === "super" && <p className="mb-4 text-red-600">এই নম্বরটা সুপার অ্যাডমিনের।</p>}
-        {current.key === "profile" && <ProfileForm site={await getSite()} />}
-        {current.key === "doctor" && <DoctorForm />}
+        {!isSuper && (
+          <p className="text-gray-600">
+            {active.length ? `চালু ফিচার: ${active.map((f) => f.label).join(", ")}। কাজের অংশ শিগগির যোগ হবে।` : "এখনো কোনো ফিচার চালু নেই।"}
+          </p>
+        )}
+        {current?.key === "features" && <FeatureForm />}
+        {current?.key === "profile" && <ProfileForm site={await getSite()} />}
+        {current?.key === "doctor" && <DoctorForm />}
       </div>
     );
   }
