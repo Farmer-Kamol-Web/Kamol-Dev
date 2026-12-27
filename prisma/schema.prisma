@@ -103,3 +103,10 @@ model Photo {
   captionBn String @default("")
   captionEn String @default("")
 }
+
+model Testimonial {
+  id     Int    @id @default(autoincrement())
+  name   String
+  textBn String
+  textEn String
+}
