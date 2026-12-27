@@ -6,6 +6,7 @@ type Text = { bn: string; en: string };
 export type Site = typeof defaults & {
   themeColor?: string;
   blog?: boolean;
+  faq?: boolean;
   appointment?: boolean;
   extraChambers?: { id: number; name: Text; address: Text; day: Text; time: Text; mapUrl: string }[];
 };
@@ -58,8 +59,11 @@ export async function getSite(): Promise<Site> {
 
   const appointment = !!(await db.feature.findUnique({ where: { key: "appointment" } }))?.enabled;
 
+  const faq = !!(await db.feature.findUnique({ where: { key: "faq" } }))?.enabled;
+
   return {
     ...site,
+    faq,
     appointment,
     blog,
     // হোমপেজের ব্যাজ আসে প্রোফাইলের "ডিগ্রি (সংক্ষেপে)" থেকে

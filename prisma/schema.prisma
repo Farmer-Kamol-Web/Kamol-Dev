@@ -89,3 +89,10 @@ model Appointment {
 
   @@unique([chamberId, date, serial])
 }
+model Faq {
+  id         Int    @id @default(autoincrement())
+  questionBn String
+  questionEn String
+  answerBn   String
+  answerEn   String
+}
