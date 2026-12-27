@@ -8,7 +8,7 @@ export type Site = typeof defaults;
 export async function getSite(): Promise<Site> {
   "use cache";
   cacheTag("site");
-  cacheLife("max");
+  cacheLife("minutes");
   const row = await db.profile.findUnique({ where: { id: 1 } });
   return { ...defaults, ...((row?.data ?? {}) as Partial<Site>) };
 }
