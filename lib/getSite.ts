@@ -10,5 +10,14 @@ export async function getSite(): Promise<Site> {
   cacheTag("site");
   cacheLife("minutes");
   const row = await db.profile.findUnique({ where: { id: 1 } });
-  return { ...defaults, ...((row?.data ?? {}) as Partial<Site>) };
+  const degrees = await db.degree.findMany({ orderBy: { order: "asc" }, select: { bn: true, en: true } });
+  const services = await db.service.findMany({ orderBy: { order: "asc" }, select: { icon: true, titleBn: true, titleEn: true, descBn: true, descEn: true } });
+  const site = { ...defaults, ...((row?.data ?? {}) as Partial<Site>) };
+  return {
+    ...site,
+    // হোমপেজের ব্যাজ আসে প্রোফাইলের "ডিগ্রি (সংক্ষেপে)" থেকে
+    badges: row ? site.degreesSummary.en.split(",").map((s) => s.trim()).filter(Boolean) : site.badges,
+    degrees: degrees.length ? degrees : site.degrees,
+    services: services.length ? services : site.services,
+  };
 }

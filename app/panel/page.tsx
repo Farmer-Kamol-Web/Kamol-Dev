@@ -7,6 +7,7 @@ import ProfileForm from "./ProfileForm";
 import DoctorForm from "./DoctorForm";
 import { sections } from "./sections";
 import FeatureForm from "./FeatureForm";
+import ListForm from "./ListForm";
 import { enabledFeatures } from "@/lib/features";
 import { getSite } from "@/lib/getSite";
 
@@ -54,6 +55,8 @@ async function Panel({ searchParams }: Props) {
             {active.length ? `চালু ফিচার: ${active.map((f) => f.label).join(", ")}। কাজের অংশ শিগগির যোগ হবে।` : "এখনো কোনো ফিচার চালু নেই।"}
           </p>
         )}
+        {error === "row" && <p className="mb-4 text-red-600">প্রতিটা সারির সব ঘর পূরণ করুন, আর অন্তত একটা সারি রাখুন। কিছুই সেভ হয়নি।</p>}
+        {(current?.key === "degrees" || current?.key === "services") && <ListForm key={current.key} kind={current.key as "degrees" | "services"} />}
         {current?.key === "features" && <FeatureForm />}
         {current?.key === "profile" && <ProfileForm site={await getSite()} />}
         {current?.key === "doctor" && <DoctorForm />}

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import { checkPassword, createSession, destroySession, getUser, hashPassword } from "@/lib/auth";
 import { bilingual, single } from "./fields";
+import { lists } from "./lists";
 import { features } from "@/lib/features";
 
 // একই নম্বরে ১৫ মিনিটে ৫ বার ভুল হলে সাময়িক বন্ধ
@@ -84,4 +85,30 @@ export async function saveFeatures(formData: FormData) {
     await db.feature.upsert({ where: { key }, create: { key, enabled }, update: { enabled } });
   }
   redirect(`${panel}?tab=features&saved=1`);
+}
+
+export async function saveList(formData: FormData) {
+  const panel = `/${process.env.ADMIN_PATH}`;
+  if ((await getUser())?.role !== "SUPER_ADMIN") redirect(panel);
+
+  const kind = formData.get("kind") === "services" ? "services" : "degrees";
+  const back = `${panel}?tab=${kind}`;
+  const rows: { order: number; values: Record<string, string> }[] = [];
+  for (let i = 0; formData.has(`${i}.order`); i++) {
+    const values: Record<string, string> = Object.fromEntries(lists[kind].map(([key]) => [key, String(formData.get(`${i}.${key}`) ?? "").trim()]));
+    const filled = Object.values(values).filter(Boolean).length;
+    if (!filled) continue;
+    if (filled < lists[kind].length) redirect(`${back}&error=row`);
+    rows.push({ order: Number(formData.get(`${i}.order`)) || 0, values });
+  }
+  if (!rows.length) redirect(`${back}&error=row`);
+
+  const data = rows.sort((x, y) => x.order - y.order).map((r, order) => ({ ...r.values, order }));
+  if (kind === "degrees") {
+    await db.$transaction([db.degree.deleteMany(), db.degree.createMany({ data: data as unknown as { bn: string; en: string }[] })]);
+  } else {
+    await db.$transaction([db.service.deleteMany(), db.service.createMany({ data: data as unknown as { icon: string; titleBn: string; titleEn: string; descBn: string; descEn: string }[] })]);
+  }
+  updateTag("site");
+  redirect(`${back}&saved=1`);
 }
