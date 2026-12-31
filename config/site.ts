@@ -12,6 +12,11 @@ if (
 }
 
 export const site = {
+  developer: {
+    label: "Developed By",
+    name: "Kamol Kumar Mahato",
+    url: "https://farmerkamol.com/development",
+  },
   name: {
     "bn": "ডাঃ ডেমো রহমান",
     "en": "Dr. Demo Rahman"
