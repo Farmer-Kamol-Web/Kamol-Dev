@@ -45,7 +45,7 @@ export default function MobileBottomBar() {
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 flex h-16 items-center justify-around border-t bg-white shadow-lg md:hidden">
+    <div className="fixed bottom-0 left-0 right-0 z-50 flex h-16 box-content pb-[env(safe-area-inset-bottom)] items-center justify-around border-t bg-white shadow-lg md:hidden">
       {items.map((item) => {
         const active = pathname === item.href;
         return (
@@ -61,6 +61,14 @@ export default function MobileBottomBar() {
           </Link>
         );
       })}
+
+      {/* Serial */}
+      <a
+        href={site.appointment ? "/appointment" : `tel:${site.phones[0].number}`}
+        className="rounded-full bg-teal-700 px-4 py-2.5 text-xs font-semibold text-white shadow-md"
+      >
+        {t("সিরিয়াল নিন", "Book Serial")}
+      </a>
 
       {/* WhatsApp */}
       <a

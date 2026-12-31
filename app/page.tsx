@@ -10,10 +10,10 @@ export default function Home() {
   const { t } = useLanguage();
 
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       {/* Hero Section */}
       <section
-        className="relative overflow-hidden bg-teal-900 text-white pt-16 pb-28 md:pt-24 md:pb-36"
+        className="relative overflow-hidden bg-teal-900 text-white pt-8 pb-24 md:pt-24 md:pb-36"
       >
         <Image
           src={site.heroImage}
@@ -31,20 +31,20 @@ export default function Home() {
         />
 
         <div className="container-custom relative z-10">
-          <div className="flex flex-col md:flex-row items-center gap-10">
+          <div className="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10">
             {/* Left Content */}
             <div className="flex-1 text-center md:text-left">
               <p className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-sm font-medium text-teal-100 backdrop-blur">
                 {t(site.title.bn, site.title.en)}
               </p>
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-4 leading-tight">
                 {t(site.name.bn, site.name.en)}
               </h1>
               <p className="text-teal-100 text-lg mb-8 max-w-xl">
                 {t(site.degreesSummary.bn, site.degreesSummary.en)}
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
                 <a
                   href={site.appointment ? "/appointment" : `tel:${site.phones[0].number}`}
                   className="rounded-full bg-white px-8 py-3 text-center font-semibold text-teal-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-teal-50"
@@ -62,7 +62,7 @@ export default function Home() {
 
             {/* Right - Doctor's Real Photo */}
             <div className="flex-shrink-0">
-              <div className="relative w-48 h-48 md:w-68 md:h-68 overflow-hidden rounded-full border-4 border-white/80 shadow-2xl ring-8 ring-white/15">
+              <div className="relative w-36 h-36 md:w-68 md:h-68 overflow-hidden rounded-full border-4 border-white/80 shadow-2xl ring-8 ring-white/15">
                 <Image
                   src={site.photo}
                   alt={`${site.name.bn} — ${site.title.bn}`}
@@ -225,6 +225,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
