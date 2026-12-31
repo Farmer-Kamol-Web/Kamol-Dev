@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useSite } from "@/context/SiteContext";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
@@ -8,6 +9,20 @@ import Link from "next/link";
 export default function Home() {
   const { site } = useSite();
   const { t } = useLanguage();
+  const slider = useRef<HTMLDivElement>(null);
+  const touchedAt = useRef(0);
+
+  // মোবাইলে সার্ভিস কার্ড ৩ সেকেন্ড পরপর নিজে সরে, ছোঁয়ার পর ৫ সেকেন্ড থামে
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const el = slider.current;
+      if (!el || el.scrollWidth <= el.clientWidth + 1 || Date.now() - touchedAt.current < 5000) return;
+      const card = el.firstElementChild as HTMLElement;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + card.offsetWidth + 16, behavior: "smooth" });
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="min-h-screen">
@@ -74,7 +89,12 @@ export default function Home() {
         <div className="container-custom text-center">
           <h2 className="text-2xl font-extrabold text-gray-900 md:text-4xl">{t("যেসব সেবা পাবেন", "How I Can Help")}</h2>
           <div aria-hidden="true" className="mx-auto mt-3 h-1 w-16 rounded-full bg-teal-600" />
-          <div className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 py-3 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
+          <div
+            ref={slider}
+            onTouchStart={() => (touchedAt.current = Infinity)}
+            onTouchEnd={() => (touchedAt.current = Date.now())}
+            onTouchCancel={() => (touchedAt.current = Date.now())}
+            className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 py-3 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
             {site.services.slice(0, 3).map((service) => (
               <div key={service.titleEn} className="relative w-[78%] shrink-0 snap-start overflow-hidden rounded-3xl border border-gray-100 bg-white p-6 shadow-md before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:bg-teal-600 before:opacity-0 before:transition hover:before:opacity-100 sm:w-[45%] md:w-auto">
                 <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 text-3xl ring-8 ring-teal-50/50">{service.icon}</div>
