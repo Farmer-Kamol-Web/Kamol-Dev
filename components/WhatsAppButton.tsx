@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useSite } from "@/context/SiteContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -16,6 +16,26 @@ export default function WhatsAppButton() {
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === pathname;
   const [hint, setHint] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  // ফুটারের দাগের উপরে বাটন আটকে থাকবে
+  useEffect(() => {
+    const stop = () => {
+      const el = box.current;
+      const line = document.getElementById("footer-line");
+      if (!el || !line) return;
+      el.style.marginBottom = "";
+      const gap = window.innerHeight - line.getBoundingClientRect().top + 8;
+      el.style.marginBottom = `${Math.max(0, gap - parseFloat(getComputedStyle(el).bottom))}px`;
+    };
+    stop();
+    window.addEventListener("scroll", stop, { passive: true });
+    window.addEventListener("resize", stop);
+    return () => {
+      window.removeEventListener("scroll", stop);
+      window.removeEventListener("resize", stop);
+    };
+  }, [pathname]);
 
   // ১২ সেকেন্ড পরপর ৪ সেকেন্ডের জন্য "WhatsApp us"
   useEffect(() => {
@@ -32,6 +52,7 @@ export default function WhatsAppButton() {
 
   return (
     <div
+      ref={box}
       className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-end gap-3 md:bottom-6 md:right-6"
       onKeyDown={(e) => e.key === "Escape" && setOpenAt(null)}
     >

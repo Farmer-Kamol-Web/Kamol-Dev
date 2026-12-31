@@ -87,7 +87,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 space-y-2 border-t border-teal-700 pt-6 text-center text-sm text-teal-300">
+          <div id="footer-line" className="mt-10 space-y-2 border-t border-teal-700 pt-6 text-center text-sm text-teal-300">
             <p>
               © {year ?? ""} {t(site.name.bn, site.name.en)}. {t("সর্বস্বত্ব সংরক্ষিত।", "All rights reserved.")}
             </p>
