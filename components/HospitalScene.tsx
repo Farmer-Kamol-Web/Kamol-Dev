@@ -1,13 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSite } from "@/context/SiteContext";
 
 const scenes = {
-  morning: { wall: "#fef3c7", title: ["রিসেপশন", "Reception"], line: ["শুভ সকাল! আজই আপনার সিরিয়াল নিন।", "Good morning! Book your serial today."] },
-  noon: { wall: "#dbeafe", title: ["ডাক্তারের চেম্বার", "Doctor's Chamber"], line: ["ডাক্তারের পরামর্শ মতো ওষুধ খান।", "Take medicines as your doctor advised."] },
-  afternoon: { wall: "#dcfce7", title: ["ওয়ার্ড", "Ward"], line: ["শুভ বিকাল! একটু হাঁটুন, সুস্থ থাকুন।", "Good afternoon! A short walk keeps you well."] },
-  night: { wall: "#c7d2fe", title: ["ইমার্জেন্সি", "Emergency"], line: ["জরুরি প্রয়োজনে ফোন করুন।", "In an emergency, please call."] },
+  morning: { sky: "from-amber-100 via-sky-100 to-teal-50", wall: "#fffbeb", title: ["রিসেপশন", "Reception"], line: ["শুভ সকাল! আজই আপনার সিরিয়াল নিন।", "Good morning! Book your serial today."] },
+  noon: { sky: "from-sky-300 via-sky-100 to-teal-50", wall: "#f0f9ff", title: ["চেম্বার", "Chamber"], line: ["ডাক্তারের পরামর্শ মতো ওষুধ খান।", "Take medicines as your doctor advised."] },
+  afternoon: { sky: "from-orange-200 via-rose-100 to-teal-50", wall: "#f0fdf4", title: ["ওয়ার্ড", "Ward"], line: ["শুভ বিকাল! একটু হাঁটুন, সুস্থ থাকুন।", "Good afternoon! A short walk keeps you well."] },
+  night: { sky: "from-slate-950 via-indigo-950 to-teal-900", wall: "#e0e7ff", title: ["ইমার্জেন্সি", "Emergency"], line: ["জরুরি প্রয়োজনে ফোন করুন।", "In an emergency, please call."] },
 };
 type Time = keyof typeof scenes;
 
@@ -16,138 +18,144 @@ function timeNow(): Time {
   return h >= 5 && h < 12 ? "morning" : h >= 12 && h < 16 ? "noon" : h >= 16 && h < 19 ? "afternoon" : "night";
 }
 
-function Person({ x, y, coat, s = 1, doctor, nurse }: { x: number; y: number; coat: string; s?: number; doctor?: boolean; nurse?: boolean }) {
+function Person({ x, coat, s = 1, doctor, nurse }: { x: number; coat: string; s?: number; doctor?: boolean; nurse?: boolean }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M-10 40v26M10 40v26" stroke="#334155" strokeWidth="8" strokeLinecap="round" />
-      <path d="M-20 46Q-20 6 0 6T20 46Z" fill={coat} stroke="#64748b" strokeWidth="1.5" />
-      <circle cy="-8" r="14" fill="#f5c9a0" />
-      <path d="M-14-10Q-12-28 4-23T14-9Q4-17-14-10" fill="#3f2a1d" />
-      <path d="M-5-7h.1M5-7h.1" stroke="#1f2937" strokeWidth="3" strokeLinecap="round" />
-      <path d="M-5-1Q0 4 5-1" fill="none" stroke="#9a3412" strokeWidth="1.5" />
-      {doctor && <path d="M-8 9Q-9 30 2 30T9 9M2 30v4" fill="none" stroke="#1e293b" strokeWidth="2" />}
-      {doctor && <circle cx="2" cy="36" r="3.5" fill="#94a3b8" />}
-      {nurse && <path d="M-10-20l2-10h16l2 10ZM0-29v7M-3.500-25.500h7" fill="#fff" stroke="#dc2626" strokeWidth="1.5" />}
+    <g transform={`translate(${x} ${150 - 66 * s}) scale(${s})`}>
+      <ellipse cy="67" rx="24" ry="5" fill="#0f172a" opacity=".15" />
+      <path d="M-8 40v25M8 40v25" stroke="#334155" strokeWidth="9" strokeLinecap="round" />
+      <path d="M-21 48Q-21 7 0 7T21 48Z" fill={coat} />
+      <circle cy="-8" r="14" fill="#f2c29b" />
+      <path d="M-14-9Q-13-28 4-23T14-8Q4-17-14-9" fill="#3b2618" />
+      {doctor && <path d="M-8 10Q-9 31 2 31T9 10" fill="none" stroke="#0f766e" strokeWidth="2.5" />}
+      {nurse && <path d="M-10-20l2-10h16l2 10ZM0-28v6M-3-25h6" fill="#fff" stroke="#dc2626" strokeWidth="1.5" />}
     </g>
   );
 }
 
-function Outside({ night }: { night: boolean }) {
-  const glass = night ? "#fde047" : "#7dd3fc";
+function Building({ night }: { night: boolean }) {
+  const glass = night ? "#fde68a" : "#7dd3fc";
   return (
-    <svg viewBox="0 0 400 260" className="w-full" aria-hidden="true">
-      <rect width="400" height="260" fill={night ? "#1e3a5f" : "#e0f2fe"} />
-      <rect y="210" width="400" height="50" fill="#64748b" />
-      <path d="M0 236h400" stroke="#fff" strokeWidth="3" strokeDasharray="22 16" />
-      <rect x="50" y="55" width="220" height="155" fill="#fff" stroke="#94a3b8" strokeWidth="2" />
-      <rect x="40" y="45" width="240" height="14" rx="4" fill="#0f766e" />
-      <circle cx="160" cy="45" r="24" fill="#fff" stroke="#0f766e" strokeWidth="3" />
-      <path d="M160 31v28M146 45h28" stroke="#dc2626" strokeWidth="9" />
-      {[66, 108, 188, 230].flatMap((x) => [82, 122].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="24" height="26" rx="3" fill={glass} />))}
-      <rect x="138" y="150" width="44" height="60" fill={glass} stroke="#0f766e" strokeWidth="3" />
-      <path d="M160 150v60" stroke="#0f766e" strokeWidth="2" />
-      <circle cx="22" cy="175" r="22" fill="#22c55e" />
-      <path d="M22 190v22" stroke="#854d0e" strokeWidth="6" />
-      {/* অ্যাম্বুলেন্স: নির্দিষ্ট জায়গায় */}
-      <g transform="translate(262 162)">
-        <path d="M0 0h72v52H0ZM72 12h24l20 22v18H72Z" fill="#fff" stroke="#475569" strokeWidth="2" />
-        <path d="M78 18h15l13 16H78Z" fill="#7dd3fc" />
-        <path d="M0 38h116" stroke="#dc2626" strokeWidth="5" />
-        <path d="M32 8v22M21 19h22" stroke="#dc2626" strokeWidth="7" />
-        <rect className="hs-lamp" x="72" y="4" width="16" height="8" rx="3" fill="#ef4444" />
-        {[22, 92].map((x) => (
-          <g key={x}>
-            <circle cx={x} cy="54" r="12" fill="#1f2937" />
-            <circle cx={x} cy="54" r="5" fill="#cbd5e1" />
-          </g>
-        ))}
+    <svg viewBox="0 0 300 180" className="h-full w-auto drop-shadow-xl" aria-hidden="true">
+      <rect x="25" y="55" width="70" height="125" rx="6" fill="#e2e8f0" />
+      <rect x="205" y="55" width="70" height="125" rx="6" fill="#e2e8f0" />
+      <rect x="80" y="25" width="140" height="155" rx="8" fill="#fff" />
+      <circle cx="150" cy="47" r="15" fill="#fee2e2" />
+      <path d="M150 38v18M141 47h18" stroke="#dc2626" strokeWidth="6" strokeLinecap="round" />
+      {[40, 66, 220, 246].flatMap((x) => [72, 104, 136].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="14" height="20" rx="3" fill={glass} />))}
+      {[95, 134, 173].flatMap((x) => [75, 107].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width="32" height="20" rx="4" fill={glass} />))}
+      <path d="M128 180v-35q22-14 44 0v35Z" fill="#0f766e" />
+      <g className="hs-van">
+        <path d="M14 146h48v26H14ZM62 154h15l12 11v7H62Z" fill="#fff" stroke="#94a3b8" />
+        <path d="M14 163h75" stroke="#dc2626" strokeWidth="3" />
+        <rect className="hs-lamp" x="48" y="141" width="11" height="5" rx="2" fill="#ef4444" />
+        <circle cx="28" cy="173" r="7" fill="#1e293b" />
+        <circle cx="74" cy="173" r="7" fill="#1e293b" />
       </g>
     </svg>
   );
 }
 
-function Inside({ time }: { time: Time }) {
+function Room({ time }: { time: Time }) {
   return (
-    <svg viewBox="0 0 400 260" className="w-full" aria-hidden="true">
-      <rect width="400" height="260" fill={scenes[time].wall} />
-      <rect y="200" width="400" height="60" fill="#cbd5e1" />
-      <rect x="160" y="22" width="80" height="44" rx="6" fill="#fff" stroke="#94a3b8" />
-      <path className="hs-ecg" d="M166 46h18l6-14 9 28 8-22 5 8h22" fill="none" stroke="#dc2626" strokeWidth="2.5" />
-
+    <svg viewBox="0 0 320 170" className="h-full w-auto drop-shadow-xl" aria-hidden="true">
+      <rect width="320" height="170" rx="18" fill={scenes[time].wall} />
+      <path d="M0 138h320v14q0 18-18 18H18Q0 170 0 152Z" fill="#cbd5e1" />
+      <rect x="125" y="16" width="70" height="38" rx="8" fill="#0f172a" />
+      <path className="hs-ecg" d="M131 36h16l5-12 8 25 7-19 4 6h18" fill="none" stroke="#4ade80" strokeWidth="2" />
       {time === "morning" && (
         <>
-          <Person x={90} y={130} coat="#f9a8d4" nurse />
-          <rect x="40" y="155" width="110" height="60" rx="6" fill="#0f766e" />
-          <rect x="105" y="137" width="28" height="18" rx="2" fill="#334155" />
-          <Person x={235} y={150} coat="#60a5fa" />
-          <Person x={295} y={150} coat="#f97316" />
-          <Person x={348} y={170} coat="#a78bfa" s={0.7} />
+          <Person x={70} coat="#f9a8d4" nurse />
+          <rect x="30" y="105" width="85" height="48" rx="8" fill="#0f766e" />
+          <Person x={190} coat="#60a5fa" />
+          <Person x={250} coat="#fb923c" />
         </>
       )}
       {time === "noon" && (
         <>
-          <g fontFamily="monospace" fontWeight="bold" textAnchor="middle" fill="#1f2937">
-            <rect x="40" y="35" width="50" height="70" fill="#fff" />
-            <text x="65" y="60" fontSize="20">E</text>
-            <text x="65" y="78" fontSize="13">F P</text>
-            <text x="65" y="94" fontSize="9">T O Z</text>
-          </g>
-          <Person x={140} y={140} coat="#fff" doctor />
-          <rect x="185" y="180" width="70" height="35" rx="6" fill="#64748b" />
-          <Person x={220} y={145} coat="#facc15" s={0.75} />
-          <path d="M148 165Q180 190 214 165" fill="none" stroke="#1e293b" strokeWidth="2.5" />
-          <Person x={310} y={148} coat="#f472b6" />
+          <Person x={80} coat="#fff" doctor />
+          <rect x="125" y="125" width="65" height="28" rx="8" fill="#64748b" />
+          <Person x={158} coat="#facc15" s={0.75} />
+          <Person x={250} coat="#f472b6" />
         </>
       )}
       {time === "afternoon" && (
         <>
-          <path d="M40 130v85M250 170v45" stroke="#475569" strokeWidth="8" />
-          <Person x={80} y={125} coat="#86efac" />
-          <rect x="40" y="170" width="215" height="24" rx="8" fill="#fff" stroke="#94a3b8" />
-          <path d="M95 170h150q10 0 10 12H95Z" fill="#38bdf8" />
-          <Person x={290} y={145} coat="#f9a8d4" nurse />
-          <Person x={350} y={145} coat="#fff" doctor />
+          <rect x="30" y="118" width="140" height="22" rx="8" fill="#fff" />
+          <path d="M70 118h90q10 0 10 14H70Z" fill="#38bdf8" />
+          <path d="M40 90v62M160 140v12" stroke="#475569" strokeWidth="6" />
+          <Person x={220} coat="#f9a8d4" nurse />
+          <Person x={275} coat="#fff" doctor />
         </>
       )}
       {time === "night" && (
         <>
-          <rect x="40" y="70" width="80" height="60" rx="6" fill="#0f172a" />
-          <path className="hs-ecg" d="M46 102h20l6-20 9 38 8-30 5 12h20" fill="none" stroke="#4ade80" strokeWidth="2.5" />
-          <path d="M80 130v80" stroke="#475569" strokeWidth="5" />
-          <Person x={200} y={145} coat="#fff" doctor />
-          <Person x={260} y={145} coat="#f9a8d4" nurse />
-          <path d="M308 150h62v45h-62Z" fill="#fff" stroke="#94a3b8" />
-          <path d="M339 158v28M325 172h28" stroke="#dc2626" strokeWidth="8" />
+          <Person x={110} coat="#fff" doctor />
+          <Person x={180} coat="#f9a8d4" nurse />
+          <rect x="235" y="105" width="55" height="45" rx="8" fill="#fff" />
+          <path d="M262 115v26M249 128h26" stroke="#dc2626" strokeWidth="7" />
         </>
       )}
     </svg>
   );
 }
 
+const css = `
+.hs-cloud{animation:hs-drift 14s ease-in-out infinite alternate}
+.hs-van{animation:hs-arrive 4s ease-out both}
+.hs-lamp{animation:hs-blink 1s steps(2) infinite}
+.hs-ecg{stroke-dasharray:130;animation:hs-draw 3s linear infinite}
+@keyframes hs-drift{to{transform:translateX(60px)}}
+@keyframes hs-arrive{from{transform:translateX(-90px);opacity:0}}
+@keyframes hs-blink{50%{fill:#3b82f6}}
+@keyframes hs-draw{from{stroke-dashoffset:130}to{stroke-dashoffset:-130}}
+@media (prefers-reduced-motion:reduce){.hs-cloud,.hs-van,.hs-lamp,.hs-ecg{animation:none}}
+`;
+
 export default function HospitalScene() {
   const { t } = useLanguage();
+  const { site } = useSite();
   const [time, setTime] = useState<Time | null>(null);
 
   useEffect(() => {
     const update = () => setTime(timeNow());
-    update();
+    const first = setTimeout(update, 0);
     const timer = setInterval(update, 60_000);
-    return () => clearInterval(timer);
+    return () => {
+      clearTimeout(first);
+      clearInterval(timer);
+    };
   }, []);
 
   if (!time) return null;
-  const { title, line } = scenes[time];
+  const { sky, title, line } = scenes[time];
 
   return (
-    <section className="mt-16 bg-white">
-      <style>{`.hs-lamp{animation:hs-blink 1s steps(2) infinite}.hs-ecg{stroke-dasharray:160;animation:hs-draw 3s linear infinite}@keyframes hs-blink{50%{fill:#3b82f6}}@keyframes hs-draw{from{stroke-dashoffset:160}to{stroke-dashoffset:-160}}@media (prefers-reduced-motion:reduce){.hs-lamp,.hs-ecg{animation:none}}`}</style>
-      <div className="grid md:grid-cols-2">
-        <Outside night={time === "night"} />
-        <Inside time={time} />
+    <section className="container-custom mt-16 mb-8">
+      <style>{css}</style>
+      <div className={`relative h-96 overflow-hidden rounded-3xl bg-gradient-to-b shadow-xl md:h-76 ${sky}`}>
+        <div className="hs-cloud absolute left-6 top-8 h-6 w-24 rounded-full bg-white/60 blur-sm" />
+        <div className="hs-cloud absolute right-24 top-20 h-5 w-16 rounded-full bg-white/50 blur-sm" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-teal-700 to-teal-900 md:h-10" />
+
+        <div className="absolute inset-x-0 top-3 flex h-32 justify-center md:inset-x-auto md:bottom-7 md:left-8 md:top-auto md:h-48">
+          <Building night={time === "night"} />
+        </div>
+        <div className="absolute inset-x-0 bottom-[6.5rem] flex h-36 justify-center md:inset-x-auto md:bottom-5 md:right-8 md:h-44">
+          <Room time={time} />
+        </div>
+
+        <div className="absolute inset-x-3 bottom-3 flex items-center gap-3 rounded-2xl border border-white/60 bg-white/85 p-3 shadow-lg backdrop-blur md:inset-x-auto md:bottom-auto md:left-4 md:top-4 md:max-w-lg">
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-teal-600">
+            <Image src={site.photo} alt="" fill sizes="48px" className="object-cover object-top" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-sm font-bold leading-snug text-gray-900">“{t(line[0], line[1])}”</p>
+            <p className="text-xs font-semibold text-teal-700">
+              {t(site.name.bn, site.name.en)}, {t(title[0], title[1])}
+            </p>
+          </div>
+        </div>
       </div>
-      <p className="bg-teal-700 px-4 py-3 text-center text-sm font-semibold text-white">
-        {t(title[0], title[1])} • {t(line[0], line[1])}
-      </p>
     </section>
   );
 }
