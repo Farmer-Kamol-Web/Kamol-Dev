@@ -12,181 +12,60 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section
-        className="relative overflow-hidden bg-teal-900 text-white pt-8 pb-24 md:pt-24 md:pb-36"
-      >
-        <Image
-          src={site.heroImage}
-          alt=""
-          aria-hidden="true"
-          fill
-          priority
-          quality={60}
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-<div
-          aria-hidden="true"
-          className="absolute inset-0 z-0 bg-gradient-to-r from-teal-950/90 via-teal-900/75 to-teal-800/50"
-        />
+      <section className="relative overflow-hidden bg-teal-900 pt-6 pb-24 text-white md:pt-20 md:pb-32">
+        <Image src={site.heroImage} alt="" fill priority quality={60} sizes="100vw" className="object-cover object-center" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-teal-950/95 via-teal-900/85 to-teal-700/60" />
 
-        <div className="container-custom relative z-10">
-          <div className="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-10">
-            {/* Left Content */}
-            <div className="flex-1 text-center md:text-left">
-              <p className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-sm font-medium text-teal-100 backdrop-blur">
-                {t(site.title.bn, site.title.en)}
-              </p>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight mb-4 leading-tight">
-                {t(site.name.bn, site.name.en)}
-              </h1>
-              <p className="text-teal-100 text-lg mb-8 max-w-xl">
-                {t(site.degreesSummary.bn, site.degreesSummary.en)}
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                <a
-                  href={site.appointment ? "/appointment" : `tel:${site.phones[0].number}`}
-                  className="rounded-full bg-white px-8 py-3 text-center font-semibold text-teal-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-teal-50"
-                >
-                  {t("সিরিয়াল নিন", "Book Serial")}
-                </a>
-                <Link
-                  href="/chamber"
-                  className="border border-white/50 text-white font-semibold px-8 py-3 rounded-full backdrop-blur hover:bg-white/10 transition text-center"
-                >
-                  {t("চেম্বার দেখুন", "View Chamber")}
-                </Link>
-              </div>
+        <div className="container-custom relative z-10 flex flex-col-reverse items-center gap-6 md:flex-row md:gap-12">
+          <div className="flex-1 text-center md:text-left">
+            <p className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-sm font-medium text-teal-100 backdrop-blur">
+              {t(site.title.bn, site.title.en)}
+            </p>
+            <h1 className="mb-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-6xl">
+              {t(site.name.bn, site.name.en)}
+            </h1>
+            <p className="mx-auto mb-7 max-w-xl text-base text-teal-100 md:mx-0 md:text-xl">
+              {t(site.degreesSummary.bn, site.degreesSummary.en)}
+            </p>
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:justify-center md:justify-start">
+              <a
+                href={site.appointment ? "/appointment" : `tel:${site.phones[0].number}`}
+                className="rounded-full bg-white px-4 py-3 text-center font-bold text-teal-800 shadow-lg transition hover:bg-teal-50 sm:px-8"
+              >
+                {t("সিরিয়াল নিন", "Book Serial")}
+              </a>
+              <Link href="/chamber" className="rounded-full border border-white/50 px-4 py-3 text-center font-bold backdrop-blur transition hover:bg-white/10 sm:px-8">
+                {t("চেম্বার দেখুন", "View Chamber")}
+              </Link>
             </div>
+          </div>
 
-            {/* Right - Doctor's Real Photo */}
-            <div className="flex-shrink-0">
-              <div className="relative w-36 h-36 md:w-68 md:h-68 overflow-hidden rounded-full border-4 border-white/80 shadow-2xl ring-8 ring-white/15">
-                <Image
-                  src={site.photo}
-                  alt={`${site.name.bn} — ${site.title.bn}`}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 192px, 256px"
-                  className="object-cover object-top scale-110"
-                />
-              </div>
+          <div className="relative aspect-[4/5] w-52 shrink-0 md:w-80">
+            <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border-2 border-teal-300/50" />
+            <div className="relative h-full overflow-hidden rounded-[2rem] border border-white/30 bg-white/10 shadow-2xl">
+              <Image src={site.photo} alt={`${site.name.bn} — ${site.title.bn}`} fill priority sizes="(max-width: 768px) 208px, 320px" className="object-cover object-top" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Quick Info Cards */}
-      <section className="relative z-10 -mt-16 md:-mt-20">
-        <div className="container-custom">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {/* Chamber Time */}
-            <div className="group rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-teal-300 hover:shadow-lg">
-              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-100 text-teal-700 transition-colors group-hover:bg-teal-700 group-hover:text-white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="h-7 w-7"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 7v5l3 2"
-                  />
-                </svg>
-              </div>
-
-              <h3 className="mb-2 text-lg font-bold text-teal-950">
-                {t("চেম্বারের সময়", "Chamber Time")}
-              </h3>
-              <p className="mb-1 text-gray-600">
-                {t(site.day.bn, site.day.en)}
-              </p>
-              <p className="font-semibold text-teal-800">
-                {t(site.timeRange.bn, site.timeRange.en)}
-              </p>
-            </div>
-
-            {/* Chamber Address */}
-            <div className="group rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg">
-              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="h-7 w-7"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"
-                  />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-              </div>
-
-              <h3 className="mb-2 text-lg font-bold text-blue-950">
-                {t("চেম্বারের ঠিকানা", "Chamber Address")}
-              </h3>
-              <p className="leading-relaxed text-gray-700">
-                {t(site.chamberFullAddress.bn, site.chamberFullAddress.en)}
-              </p>
-            </div>
-
-            {/* Appointment Numbers */}
-            <div className="group rounded-3xl border border-gray-100 bg-white p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-rose-300 hover:shadow-lg">
-              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-100 text-rose-700 transition-colors group-hover:bg-rose-700 group-hover:text-white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  className="h-7 w-7"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"
-                  />
-                </svg>
-              </div>
-
-              <h3 className="mb-2 text-lg font-bold text-rose-950">
-                {t("সিরিয়ালের জন্য", "For Appointment")}
-              </h3>
-              <p className="mb-3 text-gray-600">
-                {t("ফোন করে সিরিয়াল নিন", "Call to book an appointment")}
-              </p>
-
-              <div className="space-y-2">
-                <a
-                  href={`tel:${site.phones[0].number}`}
-                  className="block font-semibold text-rose-800 transition hover:text-rose-950 hover:underline"
-                >
-                  {site.phones[0].display}
-                </a>
-                {site.phones[1] && (
-<a
-                  href={`tel:${site.phones[1].number}`}
-                  className="block font-semibold text-rose-800 transition hover:text-rose-950 hover:underline"
-                >
-                  {site.phones[1].display}
-                </a>
-)}
-              </div>
-            </div>
-          </div>
+      <section className="relative z-10 -mt-14 animate-none! md:-mt-16">
+        <div className="container-custom grid gap-3 md:grid-cols-3 md:gap-6">
+          <InfoCard title={t("চেম্বারের সময়", "Chamber Time")} d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5l3 2">
+            <p>{t(site.day.bn, site.day.en)}</p>
+            <p className="font-bold text-teal-800">{t(site.timeRange.bn, site.timeRange.en)}</p>
+          </InfoCard>
+          <InfoCard title={t("চেম্বারের ঠিকানা", "Chamber Address")} d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0ZM12 8v4M10 10h4">
+            <p>{t(site.chamberFullAddress.bn, site.chamberFullAddress.en)}</p>
+          </InfoCard>
+          <InfoCard title={t("সিরিয়ালের জন্য", "For Appointment")} d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z">
+            {site.phones.slice(0, 2).map((phone) => (
+              <a key={phone.number} href={`tel:${phone.number}`} className="block font-bold text-teal-800 hover:underline">
+                {phone.display}
+              </a>
+            ))}
+          </InfoCard>
         </div>
       </section>
 
@@ -225,6 +104,22 @@ export default function Home() {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+function InfoCard({ title, d, children }: { title: string; d: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-4 rounded-3xl border border-teal-100 bg-white p-4 shadow-xl md:flex-col md:p-6">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-teal-800 text-white shadow-md md:h-14 md:w-14">
+        <svg className="h-6 w-6 md:h-7 md:w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d={d} />
+        </svg>
+      </div>
+      <div className="min-w-0 text-gray-600">
+        <h3 className="mb-1 text-lg font-extrabold text-teal-950">{title}</h3>
+        {children}
+      </div>
     </div>
   );
 }
