@@ -51,3 +51,49 @@ html {
     padding-right: 2rem;
   }
 }
+
+/* ক্লিক করা যায় এমন সব জায়গায় হাতের চিহ্ন */
+a[href], button:not(:disabled), [role="button"], summary, select, label[for],
+input[type="submit"], input[type="checkbox"], input[type="radio"], input[type="file"] {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a[href], button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* চাপ দিলে সাড়া */
+  a[href]:active, button:not(:disabled):active {
+    scale: 0.97;
+  }
+  /* পেজ নরমভাবে আসবে */
+  .page-in {
+    animation: page-in 0.5s ease-out;
+  }
+  /* কার্ড হোভারে উপরে উঠবে (শুধু মাউস থাকলে) */
+  @media (hover: hover) {
+    main [class*="rounded-"][class*="shadow"]:not(form):not(:has(input)) {
+      transition: translate 0.25s ease, box-shadow 0.25s ease;
+    }
+    main [class*="rounded-"][class*="shadow"]:not(form):not(:has(input)):hover {
+      translate: 0 -4px;
+      box-shadow: 0 16px 32px rgb(15 23 42 / 0.12);
+    }
+  }
+  /* স্ক্রল করলে সেকশন ভেসে উঠবে */
+  @supports (animation-timeline: view()) {
+    main section:not(:first-of-type) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+}
+@keyframes reveal {
+  from { opacity: 0; translate: 0 32px; }
+  to { opacity: 1; translate: none; }
+}

@@ -176,31 +176,7 @@ export default function Navbar() {
               >
                 {t(item.bn, item.en)}
               </Link>
-            ))}
-
-            <div className="flex gap-2 px-3 pt-2">
-              <button
-                onClick={() => setLanguage("bn")}
-                className={`flex-1 py-2 rounded-md text-sm font-medium ${
-                  language === "bn"
-                    ? "bg-teal-700 text-white"
-                    : "bg-gray-100 text-gray-700"
-                }`}
-              >
-                বাংলা
-              </button>
-              <button
-                onClick={() => setLanguage("en")}
-                className={`flex-1 py-2 rounded-md text-sm font-medium ${
-                  language === "en"
-                    ? "bg-teal-700 text-white"
-                    : "bg-gray-100 text-gray-700"
-                }`}
-              >
-                English
-              </button>
-            </div>
-          </div>
+            ))}          </div>
         )}
       </div>
     </nav>
