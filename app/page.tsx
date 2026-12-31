@@ -70,38 +70,38 @@ export default function Home() {
       </section>
 
       {/* Services preview */}
-      <section className="py-16">
+      <section className="py-14 md:py-20">
         <div className="container-custom text-center">
-          <h2 className="mb-8 text-2xl font-bold text-gray-900 md:text-3xl">{t("যেসব সেবা পাবেন", "How I Can Help")}</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {site.services.slice(0, 3).map((s) => (
-              <div key={s.titleEn} className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="mb-3 text-4xl">{s.icon}</div>
-                <h3 className="mb-2 font-bold text-gray-900">{t(s.titleBn, s.titleEn)}</h3>
-                <p className="text-sm text-gray-600">{t(s.descBn, s.descEn)}</p>
+          <h2 className="text-2xl font-extrabold text-gray-900 md:text-4xl">{t("যেসব সেবা পাবেন", "How I Can Help")}</h2>
+          <div aria-hidden="true" className="mx-auto mt-3 h-1 w-16 rounded-full bg-teal-600" />
+          <div className="-mx-4 mt-6 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 py-3 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
+            {site.services.slice(0, 3).map((service) => (
+              <div key={service.titleEn} className="relative w-[78%] shrink-0 snap-start overflow-hidden rounded-3xl border border-gray-100 bg-white p-6 shadow-md before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:bg-teal-600 before:opacity-0 before:transition hover:before:opacity-100 sm:w-[45%] md:w-auto">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 text-3xl ring-8 ring-teal-50/50">{service.icon}</div>
+                <h3 className="mb-2 text-lg font-bold text-gray-900">{t(service.titleBn, service.titleEn)}</h3>
+                <p className="text-sm leading-relaxed text-gray-600">{t(service.descBn, service.descEn)}</p>
               </div>
             ))}
           </div>
-          <Link href="/services" className="mt-8 inline-block font-semibold text-teal-700 hover:underline">{t("সব সার্ভিস দেখুন →", "View all services →")}</Link>
+          <Link href="/services" className="mt-6 inline-block rounded-full border-2 border-teal-700 px-6 py-2.5 font-bold text-teal-700 transition hover:bg-teal-700 hover:text-white">
+            {t("সব সার্ভিস দেখুন →", "View all services →")}
+          </Link>
         </div>
       </section>
 
       {/* Qualifications */}
-      <section className="py-16 bg-teal-50/60">
+      <section className="bg-gradient-to-br from-teal-900 to-teal-950 py-14 text-white md:py-20">
         <div className="container-custom text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8">
-            {t("যোগ্যতা ও অভিজ্ঞতা", "Qualifications & Experience")}
-          </h2>
-          <div className="flex flex-wrap justify-center gap-3">
+          <h2 className="text-2xl font-extrabold md:text-4xl">{t("যোগ্যতা ও অভিজ্ঞতা", "Qualifications & Experience")}</h2>
+          <div aria-hidden="true" className="mx-auto mt-3 h-1 w-16 rounded-full bg-amber-300" />
+          <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
             {site.badges.map((item) => (
-              <span
-                key={item}
-                className="bg-white border border-teal-200 text-teal-800 px-4 py-2 rounded-full text-sm font-medium shadow-sm"
-              >
-                {item}
-              </span>
+              <li key={item} className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 p-3 text-left text-sm font-semibold md:p-4">
+                <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-300 font-extrabold text-teal-950">✓</span>
+                <span className="min-w-0 break-words">{item}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </div>
